@@ -97,8 +97,7 @@ function footer() {
       <div><h4>Tentang TUMBUH</h4><p>Teman tumbuh kembang anak usia 0–60 bulan.</p>
         <p>Materi edukasi bukan pengganti konsultasi tenaga kesehatan.</p></div>
     </div><div class="footer-bottom"><span>© 2026 TUMBUH. Versi pratinjau frontend.</span>
-      <span>Dibuat dengan perhatian untuk perjalanan tumbuh anak.</span>
-      <span>Ikon tema dari Flaticon · <a href="https://www.flaticon.com/free-icon/light-mode_8867534">Light Mode oleh bsd</a> · <a href="https://www.flaticon.com/free-icon/moon_15600349">Moon</a></span></div></div>
+      <span>Dibuat dengan perhatian untuk perjalanan tumbuh anak.</span></div></div>
   </footer>`;
 }
 
