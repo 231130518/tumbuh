@@ -17,26 +17,26 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #191b1a;
-  --surface: #232625;
-  --ink: #eeeae2;
-  --muted: #bbbdb6;
-  --line: #414640;
-  --soft: #303630;
-  --teal: #a7c5ad;
+  --paper: #112523;
+  --surface: #1d3632;
+  --ink: #f5f5ed;
+  --muted: #b9cdc0;
+  --line: #38524b;
+  --soft: #274941;
+  --teal: #a6d5b9;
   --ink-override: var(--ink);
   --muted-override: var(--muted);
   --teal-override: var(--teal);
   --border-tone: var(--line);
-  --header-bg: #202321f7;
-  --mint: #c0cfab;
-  --button-bg: #b6cbb8;
-  --button-ink: #1d2a22;
-  --hero-shade: 25, 31, 28;
+  --header-bg: #162e2bf5;
+  --mint: #dbf1a8;
+  --button-bg: #c9dfab;
+  --button-ink: #193b37;
+  --hero-shade: 25, 54, 50;
   --shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
-  --section-bg: #1e211f;
-  --tinted-bg: #2a302c;
-  --field-bg: #1b1e1c;
+  --section-bg: #172e29;
+  --tinted-bg: #284038;
+  --field-bg: #142923;
   --warning-bg: #403626;
   --warning-text: #e4c899;
   --error-bg: #422d2d;
@@ -45,16 +45,37 @@
 
 /* Permukaan kartu, formulir, dan footer pada tema gelap. */
 :root[data-theme="dark"] .index-card:nth-child(2) {
-  background: #31312a;
+  background: #394536;
 }
 :root[data-theme="dark"] .index-card:nth-child(3) {
-  background: #292f32;
+  background: #253f42;
 }
 :root[data-theme="dark"] .footer {
-  background: linear-gradient(150deg, #252d27, #202622 65%, #1b1e1c);
+  background: linear-gradient(150deg, #252d27, #202622 65%, #142923);
+}
+/* Bidang gading memakai warna teks dan kontrol terang milik TUMBUH. */
+:root[data-theme="dark"] :is(.form-card, .article-body, .child-summary, .faq-list p) {
+  color-scheme: light;
+  --surface: #edf2e9;
+  --ink: #193b37;
+  --muted: #52685d;
+  --line: #c8d7ca;
+  --teal: #146a58;
+  --ink-override: var(--ink);
+  --muted-override: var(--muted);
+  --teal-override: var(--teal);
+  --border-tone: var(--line);
+  --tinted-bg: #dce9db;
+  --field-bg: #fbfcf8;
+  --button-bg: #245448;
+  --button-ink: #fff;
+  --error-bg: #f6e5df;
+  --error-text: #903b35;
+  background: var(--surface);
+  color: var(--ink);
 }
 :root[data-theme="dark"] .field :is(input, select, textarea) {
-  border-color: #626b62;
+  border-color: #859c8e;
 }
 :root[data-theme="dark"] .field :is(input, select, textarea):focus {
   border-color: var(--teal);
