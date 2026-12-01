@@ -17,25 +17,47 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101d1a;
-  --surface: #1a2b26;
-  --ink: #e9f2eb;
-  --muted: #b1c5ba;
-  --line: #395047;
-  --soft: #273d33;
-  --teal: #8dd9bc;
+  --paper: #191b1a;
+  --surface: #232625;
+  --ink: #eeeae2;
+  --muted: #bbbdb6;
+  --line: #414640;
+  --soft: #303630;
+  --teal: #a7c5ad;
   --ink-override: var(--ink);
   --muted-override: var(--muted);
   --teal-override: var(--teal);
   --border-tone: var(--line);
-  --header-bg: #15251ff7;
-  --section-bg: #14251f;
-  --tinted-bg: #25392e;
-  --field-bg: #13231e;
-  --warning-bg: #473a22;
-  --warning-text: #f0d18e;
-  --error-bg: #432a2b;
-  --error-text: #ffb6ac;
+  --header-bg: #202321f7;
+  --mint: #c0cfab;
+  --button-bg: #b6cbb8;
+  --button-ink: #1d2a22;
+  --hero-shade: 25, 31, 28;
+  --shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+  --section-bg: #1e211f;
+  --tinted-bg: #2a302c;
+  --field-bg: #1b1e1c;
+  --warning-bg: #403626;
+  --warning-text: #e4c899;
+  --error-bg: #422d2d;
+  --error-text: #eeb6b0;
+}
+
+/* Permukaan kartu, formulir, dan footer pada tema gelap. */
+:root[data-theme="dark"] .index-card:nth-child(2) {
+  background: #31312a;
+}
+:root[data-theme="dark"] .index-card:nth-child(3) {
+  background: #292f32;
+}
+:root[data-theme="dark"] .footer {
+  background: linear-gradient(150deg, #252d27, #202622 65%, #1b1e1c);
+}
+:root[data-theme="dark"] .field :is(input, select, textarea) {
+  border-color: #626b62;
+}
+:root[data-theme="dark"] .field :is(input, select, textarea):focus {
+  border-color: var(--teal);
 }
 
 /* Box sizing memasukkan padding/border ke ukuran elemen agar layout grid lebih mudah diprediksi. */
@@ -129,8 +151,8 @@ img {
   gap: 20px;
   min-height: 52px;
   border-radius: 40px;
-  background: var(--dark);
-  color: white;
+  background: var(--button-bg, var(--dark));
+  color: var(--button-ink, white);
   padding: 13px 26px;
   font-size: 14px;
   font-weight: 700;
@@ -156,7 +178,7 @@ img {
   backdrop-filter: blur(14px);
 }
 .btn.outline {
-  border-color: #c1d7ca;
+  border-color: var(--border-tone, #c1d7ca);
   color: var(--ink);
   background: transparent;
 }
@@ -248,9 +270,9 @@ img {
 }
 .scrolled .nav-cta,
 .inner .nav-cta {
-  border-color: var(--dark);
-  background: var(--dark);
-  color: white;
+  border-color: var(--button-bg, var(--dark));
+  background: var(--button-bg, var(--dark));
+  color: var(--button-ink, white);
 }
 .nav-actions {
   display: flex;
@@ -261,14 +283,27 @@ img {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: 1px solid currentColor;
-  border-radius: 50%;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: inherit;
-  font: 24px/1 system-ui, sans-serif;
+}
+.theme-toggle::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background-color: currentColor;
+  --icon: url("../assets/theme-light.png") center / contain no-repeat;
+  -webkit-mask: var(--icon);
+  mask: var(--icon);
+}
+.theme-toggle[aria-pressed="true"]::before {
+  /* Gambar bulan memiliki margin transparan 64 px di setiap sisi kanvas 512 px. */
+  --icon: url("../assets/theme-dark.png") center / 133.333% no-repeat;
 }
 .theme-toggle:focus-visible {
   outline: 2px solid currentColor;
@@ -379,8 +414,8 @@ img {
   background: linear-gradient(
     90deg,
     var(--dark) 2%,
-    rgba(25, 59, 55, 0.85) 19%,
-    rgba(25, 59, 55, 0.15) 78%
+    rgba(var(--hero-shade, 25, 59, 55), 0.85) 19%,
+    rgba(var(--hero-shade, 25, 59, 55), 0.15) 78%
   );
 }
 /* Ornamen latar dekoratif; tidak membawa data atau hasil pemeriksaan. */
@@ -922,7 +957,7 @@ img {
   place-items: center;
   flex: 0 0 28px;
   height: 28px;
-  border: 1px solid #b5cec1;
+  border: 1px solid var(--border-tone, #b5cec1);
   border-radius: 50%;
   color: var(--ink);
   font-size: 20px;
@@ -939,7 +974,7 @@ img {
   margin: 0;
   padding: 18px clamp(16px, 2vw, 28px);
   border-top: 1px solid var(--line);
-  color: var(--ink-override, #405b52);
+  color: var(--muted-override, #405b52);
 }
 /* Footer bersama; bagian ini sengaja tetap statis agar informasi penutup mudah dibaca. */
 .footer {
@@ -1580,13 +1615,13 @@ img {
   background:
     linear-gradient(
       90deg,
-      #193b37 0%,
-      rgba(25, 59, 55, 0.97) 29%,
-      rgba(25, 59, 55, 0.76) 50%,
-      rgba(25, 59, 55, 0.23) 79%,
-      rgba(25, 59, 55, 0.15) 100%
+      rgb(var(--hero-shade, 25, 59, 55)) 0%,
+      rgba(var(--hero-shade, 25, 59, 55), 0.97) 29%,
+      rgba(var(--hero-shade, 25, 59, 55), 0.76) 50%,
+      rgba(var(--hero-shade, 25, 59, 55), 0.23) 79%,
+      rgba(var(--hero-shade, 25, 59, 55), 0.15) 100%
     ),
-    linear-gradient(0deg, rgba(25, 59, 55, 0.48), transparent 35%);
+    linear-gradient(0deg, rgba(var(--hero-shade, 25, 59, 55), 0.48), transparent 35%);
 }
 .hero::before {
   z-index: 0;
@@ -2039,11 +2074,11 @@ img {
     background:
       linear-gradient(
         90deg,
-        rgba(25, 59, 55, 0.95),
-        rgba(25, 59, 55, 0.78) 52%,
-        rgba(25, 59, 55, 0.42)
+        rgba(var(--hero-shade, 25, 59, 55), 0.95),
+        rgba(var(--hero-shade, 25, 59, 55), 0.78) 52%,
+        rgba(var(--hero-shade, 25, 59, 55), 0.42)
       ),
-      linear-gradient(0deg, #193b378c, transparent 50%);
+      linear-gradient(0deg, rgba(var(--hero-shade, 25, 59, 55), 0.55), transparent 50%);
   }
   .hero .wrap {
     padding-top: 152px;
@@ -3039,7 +3074,7 @@ body[data-page="admin-preview"] {
 }
 .admin-preview-intro .btn {
   flex: none;
-  background: #123d34;
+  background: var(--button-bg, #123d34);
   border-radius: 40px;
 }
 /* Bagian judul/subjudul pratinjau lengkap admin sebelum isi dan tombol keputusan. */

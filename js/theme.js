@@ -16,7 +16,6 @@
     if (!button) return;
     button.setAttribute("aria-pressed", String(dark));
     button.title = dark ? "Gunakan mode terang" : "Gunakan mode gelap";
-    button.textContent = dark ? "☀︎" : "☾";
   }
 
   render();
