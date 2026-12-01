@@ -863,7 +863,6 @@ img {
 }
 .faq-list p {
   color: var(--muted);
-  max-width: 830px;
 }
 /* Footer bersama; bagian ini sengaja tetap statis agar informasi penutup mudah dibaca. */
 .footer {
