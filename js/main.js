@@ -46,8 +46,10 @@ function header() {
         <a href="${routes.articles}">${compactLinks ? "Edukasi" : "Artikel Edukasi"}</a>
         ${compactLinks ? "" : `<a href="${routes.submit}" target="_blank" rel="noopener">Kirim Artikel</a>`}
       </nav>
-      <a class="nav-cta" href="${routes.home}#cek">Cek Pertumbuhan ↗</a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navlinks">☰</button>
+      <div class="nav-actions">
+        <a class="nav-cta" href="${routes.home}#cek">Cek Pertumbuhan ↗</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navlinks">☰</button>
+      </div>
     </div>
   </header>`;
   const bar = document.getElementById("topbar");
@@ -443,6 +445,8 @@ function editor() {
  */
 document.addEventListener("DOMContentLoaded", () => {
   header();
+  const actions = document.querySelector(".nav-actions, .admin-session-actions");
+  if (actions) window.TumbuhTheme?.mount(actions);
   footer();
   sectionNavigation();
   growthForm();
