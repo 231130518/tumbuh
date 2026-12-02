@@ -99,11 +99,6 @@
         : "Menyiapkan website TUMBUH",
     );
     element.querySelector(".loader-track").hidden = mode === "admin-session";
-    if (mode === "admin-session") {
-      const label = "Memeriksa sesi dan akses admin…";
-      element.querySelector("#tumbuh-loading-caption").textContent = label;
-      element.setAttribute("aria-label", label);
-    }
     element.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("tumbuh-is-loading");
     document.documentElement.classList.remove("tumbuh-preload");
@@ -148,20 +143,23 @@
   }
   window.TumbuhLoader = { run, showPredictionProgress, isRunning: () => running };
   if (adminSessionPage) {
-    function beginSessionCheck() {
-      if (running) return;
-      running = true;
-      present("admin-session");
+    function showSessionLoading(label = "Memeriksa sesi…") {
+      if (!running) {
+        running = true;
+        present("admin-session");
+      }
+      overlay.querySelector("#tumbuh-loading-caption").textContent = label;
+      overlay.setAttribute("aria-label", label);
     }
-    window.TumbuhLoader.beginSessionCheck = beginSessionCheck;
-    window.TumbuhLoader.endSessionCheck = async () => {
+    window.TumbuhLoader.showSessionLoading = showSessionLoading;
+    window.TumbuhLoader.endSessionLoading = async () => {
       if (running) await dismiss();
       markOpened();
     };
     // Tampilkan logo saat DOM siap, termasuk ketika skrip autentikasi masih diunduh.
     if (document.readyState === "loading") {
-      document.addEventListener("readystatechange", beginSessionCheck, { once: true });
-    } else beginSessionCheck();
+      document.addEventListener("readystatechange", () => showSessionLoading(), { once: true });
+    } else showSessionLoading();
     return;
   }
   if (!shouldPlayIntro) return;

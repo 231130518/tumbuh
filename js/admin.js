@@ -215,9 +215,8 @@
   async function accessFailure(error) {
     lock();
     if (error.code === "forbidden") {
-      loggingOut = true;
-      try { await db.auth.signOut({ scope: "local" }); } finally { loggingOut = false; }
-      if (!loginPage) { location.replace(loginUrl("forbidden")); return; }
+      await logout("forbidden");
+      if (!loginPage) return;
     }
     if (error.code === "session" && !loginPage) {
       location.replace(loginUrl("session"));
@@ -439,11 +438,11 @@
 
   async function verifyAdminSession() {
     const loader = window.TumbuhLoader;
-    loader?.beginSessionCheck?.();
+    loader?.showSessionLoading?.();
     try {
       return await api.requireAdmin();
     } finally {
-      await loader?.endSessionCheck?.();
+      await loader?.endSessionLoading?.();
     }
   }
 
@@ -461,9 +460,7 @@
       : null;
     lock();
     const version = generation;
-    if (window.TumbuhLoader?.beginSessionCheck) {
-      if (!loginPage) $("admin-access").hidden = true;
-    } else gate("Memeriksa sesi dan akses admin…");
+    if (!loginPage) $("admin-access").hidden = true;
     checking = (async () => {
       try {
         const user = await verifyAdminSession();
@@ -536,16 +533,22 @@
   /**
    * Menghapus sesi browser ini melalui SDK dan membersihkan tampilan sebelum navigasi ke login.
    */
-  async function logout() {
+  async function logout(reason = "logout") {
     if (loggingOut) return;
     loggingOut = true;
     lock();
-    gate("Mengakhiri sesi…");
+    if (!loginPage) $("admin-access").hidden = true;
+    window.TumbuhLoader?.showSessionLoading?.("Mengakhiri sesi…");
     try {
       const { error } = await db.auth.signOut({ scope: "local" });
       if (error) throw error;
-      location.replace(new URL(`${routes.login}?reason=logout`, location.origin).href);
+      if (loginPage && reason === "forbidden") {
+        await window.TumbuhLoader?.endSessionLoading?.();
+      } else {
+        location.replace(reason === "forbidden" ? loginUrl(reason) : new URL(`${routes.login}?reason=logout`, location.origin).href);
+      }
     } catch {
+      await window.TumbuhLoader?.endSessionLoading?.();
       gate("Logout belum selesai. Periksa koneksi dan tekan Logout lagi.");
       document.querySelectorAll("[data-admin-logout]").forEach((button) => { button.hidden = false; });
     } finally { loggingOut = false; }
@@ -560,7 +563,7 @@
     catch (error) {
       lock();
       gate(error.message, true);
-      window.TumbuhLoader?.endSessionCheck?.();
+      window.TumbuhLoader?.endSessionLoading?.();
       $("admin-access-retry")?.addEventListener("click", () => location.reload());
       return;
     }
@@ -584,7 +587,7 @@
       } else if (event === "INITIAL_SESSION") lastToken = session?.access_token || null;
     });
     $("admin-login-form")?.addEventListener("submit", login);
-    document.querySelectorAll("[data-admin-logout]").forEach((button) => button.addEventListener("click", logout));
+    document.querySelectorAll("[data-admin-logout]").forEach((button) => button.addEventListener("click", () => logout()));
     $("admin-access-retry")?.addEventListener("click", refreshAccess);
     $("review-reload")?.addEventListener("click", loadList);
     $("preview-reload")?.addEventListener("click", loadPreview);

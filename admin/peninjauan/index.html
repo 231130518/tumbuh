@@ -4,7 +4,7 @@
   <head>
     <!-- Loader awal menyiapkan tampilan sebelum body dibaca. Script fitur halaman memakai defer di bagian bawah. -->
     <script src="../../js/theme.js?v=ikon-tema"></script>
-    <script src="../../js/loading.js?v=sesi-admin" data-admin-session></script>
+    <script src="../../js/loading.js?v=layar-sesi" data-admin-session></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
@@ -38,14 +38,13 @@
         </div>
       </div>
     </header>
-    <!-- Gate tampil selama verifikasi; daftar artikel belum boleh ditampilkan. -->
-    <section class="wrap admin-access" id="admin-access" aria-live="polite">
-      <h1>Akses admin</h1>
-      <p id="admin-access-message" role="status">Memeriksa sesi dan akses admin…</p>
+    <!-- Pesan pemulihan jika verifikasi atau logout gagal. -->
+    <section class="wrap admin-access" id="admin-access" aria-live="polite" hidden>
+      <p id="admin-access-message" role="status"></p>
       <button class="btn outline" type="button" id="admin-access-retry" hidden>Coba lagi</button>
       <a class="text-link" href="../">Ke halaman login</a>
-      <noscript><p>Aktifkan JavaScript untuk masuk dan mengakses artikel.</p></noscript>
     </section>
+    <noscript><p>Aktifkan JavaScript untuk masuk dan mengakses artikel.</p></noscript>
     <!-- hidden/inert mencegah tampilan dan interaksi sebelum verifikasi; keamanan database tetap memakai RLS. -->
     <main id="admin-content" hidden inert>
       <section class="admin-review-hero">
@@ -116,7 +115,7 @@
     <script src="../../js/article-content.js" defer></script>
     <script src="../../js/article-loading.js" defer></script>
     <script src="../../js/admin-articles.js" defer></script>
-    <script src="../../js/admin.js?v=sesi-admin" defer></script>
+    <script src="../../js/admin.js?v=layar-sesi" defer></script>
     <script
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
       defer
