@@ -24,7 +24,10 @@
   let checking = null;
   let signingIn = false;
   let loggingOut = false;
-  let lastToken = null;
+  let navigating = false;
+  let lastToken;
+  let sessionUserId;
+  let backgroundCheck;
   let authTimer;
   let filter = "pending";
   let page = 0;
@@ -181,6 +184,11 @@
     if (previewPage) document.title = "Pratinjau Artikel Lengkap — Admin TUMBUH";
   }
 
+  function navigate(url) {
+    navigating = true;
+    location.replace(url);
+  }
+
   /**
    * Menyusun tujuan login dan parameter next untuk kembali ke halaman admin yang diminta.
    */
@@ -219,7 +227,7 @@
       if (!loginPage) return;
     }
     if (error.code === "session" && !loginPage) {
-      location.replace(loginUrl("session"));
+      navigate(loginUrl("session"));
       return;
     }
     if (error.code === "session" && loginPage) return;
@@ -426,7 +434,7 @@
       await articles.remove(article.id, article.status);
       if (!verified || version !== generation) return;
       currentArticle = null;
-      location.replace(routes.dashboard);
+      navigate(routes.dashboard);
     } catch (error) {
       if (version === generation) await dataFailure(error, $("preview-feedback"));
     } finally {
@@ -436,14 +444,31 @@
     }
   }
 
-  async function verifyAdminSession() {
-    const loader = window.TumbuhLoader;
-    loader?.showSessionLoading?.();
-    try {
-      return await api.requireAdmin();
-    } finally {
-      await loader?.endSessionLoading?.();
-    }
+  async function waitForAdminContent() {
+    const images = [...content.querySelectorAll("img[src]")].filter(img => img.getClientRects().length);
+    await Promise.allSettled([
+      document.fonts?.ready,
+      ...images.map(img => {
+        img.loading = "eager";
+        return img.decode();
+      }),
+      document.readyState === "complete" || new Promise(resolve =>
+        window.addEventListener("load", resolve, { once: true })),
+    ]);
+  }
+
+  // Saat kembali ke tab, periksa hak akses tanpa membongkar dashboard yang sudah siap.
+  function recheckSession() {
+    if (navigating || signingIn || loggingOut || checking || backgroundCheck) return;
+    const version = generation;
+    backgroundCheck = api.requireAdmin().then(user => {
+      if (version !== generation || signingIn || loggingOut) return;
+      if (user.id !== verifiedUserId) return refreshAccess();
+    }).catch(error => {
+      if (version !== generation || signingIn || loggingOut) return;
+      if (loginPage && error.code === "session") return;
+      return accessFailure(error);
+    }).finally(() => { backgroundCheck = null; });
   }
 
   /**
@@ -452,7 +477,7 @@
    */
   function refreshAccess() {
     if (checking) return checking;
-    if (signingIn || loggingOut) return Promise.resolve();
+    if (navigating || signingIn || loggingOut) return Promise.resolve();
     if (editSnapshot && actionBusy) return Promise.resolve();
     // Simpan hanya di memori selama verifikasi ulang; pulihkan hanya untuk UUID sama.
     const draft = editSnapshot && $("article-edit-dialog").open
@@ -461,14 +486,16 @@
     lock();
     const version = generation;
     if (!loginPage) $("admin-access").hidden = true;
+    window.TumbuhLoader?.showSessionLoading?.();
     checking = (async () => {
       try {
-        const user = await verifyAdminSession();
+        const user = await api.requireAdmin();
         if (version !== generation) return;
         verified = true;
         verifiedUserId = user.id;
-        if (loginPage) { location.replace(loginDestination()); return; }
+        if (loginPage) { navigate(loginDestination()); return; }
         $("admin-access").hidden = true;
+        window.TumbuhLoader?.showSessionLoading?.(previewPage ? "Memuat pratinjau artikel…" : "Memuat dashboard admin…");
         content.hidden = false;
         content.inert = false;
         document.querySelectorAll("[data-admin-logout]").forEach((button) => { button.hidden = false; });
@@ -477,6 +504,7 @@
           openEditor(draft);
         } else if (previewPage) await loadPreview();
         else await loadList();
+        if (verified && version === generation) await waitForAdminContent();
       } catch (error) {
         if (version === generation) {
           if (loginPage && error.code === "session") {
@@ -486,6 +514,7 @@
           } else await accessFailure(error);
         }
       } finally {
+        if (!navigating && !loggingOut) await window.TumbuhLoader?.endSessionLoading?.();
         checking = null;
         if (loginPage) $("admin-login-submit").disabled = false;
       }
@@ -505,6 +534,7 @@
     button.textContent = "Memeriksa akun…";
     $("admin-login-form").setAttribute("aria-busy", "true");
     notice($("login-note"), "");
+    window.TumbuhLoader?.showSessionLoading?.();
     try {
       const { error } = await db.auth.signInWithPassword({
         email: $("admin-email").value.trim(), password: $("admin-password").value,
@@ -516,12 +546,13 @@
           "Login belum berhasil. Periksa koneksi dan data akun, lalu coba lagi.";
         throw new Error(message);
       }
-      await verifyAdminSession();
-      location.replace(loginDestination());
+      await api.requireAdmin();
+      navigate(loginDestination());
     } catch (error) {
       if (error instanceof api.AccessError) await accessFailure(error);
       else notice($("login-note"), error.message, true);
     } finally {
+      if (!navigating) await window.TumbuhLoader?.endSessionLoading?.();
       $("admin-password").value = "";
       signingIn = false;
       button.disabled = false;
@@ -545,7 +576,7 @@
       if (loginPage && reason === "forbidden") {
         await window.TumbuhLoader?.endSessionLoading?.();
       } else {
-        location.replace(reason === "forbidden" ? loginUrl(reason) : new URL(`${routes.login}?reason=logout`, location.origin).href);
+        navigate(reason === "forbidden" ? loginUrl(reason) : new URL(`${routes.login}?reason=logout`, location.origin).href);
       }
     } catch {
       await window.TumbuhLoader?.endSessionLoading?.();
@@ -569,22 +600,30 @@
     }
     // Callback harus sinkron. Jangan menunggu request Supabase di dalam auth callback.
     db.auth.onAuthStateChange((event, session) => {
+      const userId = session?.user?.id || null;
+      const previous = sessionUserId;
+      const token = session?.access_token;
+      const tokenChanged = token !== lastToken;
+      lastToken = token;
+      sessionUserId = userId;
       if (event === "SIGNED_OUT") {
-        lastToken = null;
         lock();
-        if (!loginPage && !loggingOut) location.replace(loginUrl("session"));
-      } else if (["SIGNED_IN", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) {
-        const changed = lastToken !== session?.access_token || event === "USER_UPDATED";
-        lastToken = session?.access_token || null;
-        if (changed && !signingIn && !loggingOut) {
-          if (!editSnapshot || session?.user?.id !== verifiedUserId) lock();
-          clearTimeout(authTimer);
-          authTimer = setTimeout(() => {
-            if (checking) checking.then(refreshAccess);
-            else refreshAccess();
-          }, 0);
-        }
-      } else if (event === "INITIAL_SESSION") lastToken = session?.access_token || null;
+        if (!loginPage && !loggingOut) navigate(loginUrl("session"));
+        return;
+      }
+      if (event === "INITIAL_SESSION" || navigating || signingIn || loggingOut) return;
+      if (!["SIGNED_IN", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) return;
+      const switched = (verified && userId !== verifiedUserId) ||
+        (previous !== undefined && previous !== userId);
+      if (!switched && !tokenChanged && event !== "USER_UPDATED") return;
+      if (switched) lock();
+      clearTimeout(authTimer);
+      authTimer = setTimeout(() => {
+        if (switched) {
+          if (checking) checking.then(refreshAccess);
+          else refreshAccess();
+        } else recheckSession();
+      }, 0);
     });
     $("admin-login-form")?.addEventListener("submit", login);
     document.querySelectorAll("[data-admin-logout]").forEach((button) => button.addEventListener("click", () => logout()));
@@ -627,9 +666,9 @@
     $("full-cover-dialog")?.addEventListener("click", (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
     // Hapus data sebelum cache navigasi; verifikasi ulang ketika kembali.
     window.addEventListener("pagehide", lock);
-    window.addEventListener("pageshow", (event) => { if (event.persisted) refreshAccess(); });
+    window.addEventListener("pageshow", (event) => { if (event.persisted) { navigating = false; refreshAccess(); } });
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !signingIn && !loggingOut) refreshAccess();
+      if (!document.hidden) recheckSession();
     });
     refreshAccess();
   }

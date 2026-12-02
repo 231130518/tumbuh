@@ -554,6 +554,17 @@ img {
   font-size: 14px;
   margin: 4px 0;
 }
+.section.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 90px 20px;
+}
+.login-card {
+  width: min(100%, 440px);
+}
+.login-password { margin-top: 16px; }
+
 .form-card {
   background: white;
   border: 1px solid #e1eae0;
@@ -3523,4 +3534,11 @@ html.tumbuh-hero-shown
 }
 .latest-text > h3 {
   margin-top: 0;
+}
+
+/* Logo langsung terlihat saat berpindah dari login ke dashboard. */
+body[data-page^="admin-"] .tumbuh-loader.is-animating :is(.loader-logo, .loader-reveal, .loader-letter) {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
