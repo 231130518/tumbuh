@@ -100,8 +100,12 @@
 
   async function loadList(version) {
     const target = home || list;
-    feedback(target, "Memuat artikel…");
-    target.setAttribute("aria-busy", "true");
+    if (home) {
+      window.TumbuhArticleLoading.show(home, "cards", 3);
+    } else {
+      feedback(target, "Memuat artikel…");
+      target.setAttribute("aria-busy", "true");
+    }
     if ($("public-pagination")) $("public-pagination").hidden = true;
     try {
       let request = query();
@@ -126,7 +130,10 @@
     } catch (error) {
       if (version === generation) feedback(target, error.message || "Artikel belum dapat dimuat.", true);
     } finally {
-      if (version === generation) target.removeAttribute("aria-busy");
+      if (version === generation) {
+        if (home) window.TumbuhArticleLoading.finish(home);
+        else target.removeAttribute("aria-busy");
+      }
     }
   }
 
