@@ -1,7 +1,3 @@
-/**
- * Koordinator animasi masuk saat elemen terlihat pada layar.
- * AOS dari CDN dipakai jika tersedia; IntersectionObserver menjadi pengganti ketika CDN gagal.
- */
 /* TUMBUH — seluruh AOS memakai gerakan HERO: fade-up 20px, 740ms,
    cubic-bezier(.22,1,.36,1); sekali muncul, footer statis.
    AOS tetap mendeteksi elemen; CSS yang mengatur animasi agar seragam.
@@ -59,11 +55,7 @@
 
     { selector: ".cta .eyebrow, .cta h2, .cta p", delay: 0, stagger: 105 },
     { selector: ".cta > a", delay: 225 },
-    {
-      selector:
-        ".form-page > .form-card, .helper-card, .searchbar, .login-card",
-      delay: 105,
-    },
+    { selector: ".form-page > .form-card, .result-panel", delay: 105 },
     { selector: ".result-grid > .result-tile", delay: 0, stagger: 105 },
     { selector: ".review-tabs, .review-item", delay: 0, stagger: 105 },
     {
@@ -71,21 +63,12 @@
         ".admin-preview-intro-inner > a, .admin-preview-hero-inner > p, .admin-preview-hero-inner > h1",
       delay: 105,
     },
-    { selector: ".admin-preview-image", delay: 0 },
+    { selector: ".admin-preview-cover, .admin-preview-content", delay: 0 },
     {
       selector:
         "#preview-body > h1, #preview-body > h2, #preview-body > h3, #preview-body > p, #preview-body > ul, #preview-body > ol, #preview-body > blockquote",
       delay: 0,
       stagger: 55,
-    },
-
-    { selector: ".results-hero .eyebrow", delay: 0 },
-    { selector: ".results-hero h1", delay: 105 },
-    { selector: ".results-hero p", delay: 225 },
-    {
-      selector:
-        ".child-summary, .results-classification > h2, .results-disclaimer, .results-actions, .admin-tail > .wrap > *, .admin-preview-buttons",
-      delay: 0,
     },
 
     // Bagian tersisa: headings/teks/tombol utama di area konten.
@@ -98,9 +81,6 @@
 
   // Hero pertama: animasi sekali saat halaman benar-benar terbuka,
   // bukan ketika AOS mendeteksi hero yang tertutup layar loading.
-  /**
-   * Menampilkan judul hero sekali setelah overlay selesai, dengan fallback jika sinyal loader tidak tiba.
-   */
   function introHeroOnce() {
     if (document.body.dataset.page !== "home") return;
     const html = document.documentElement;
@@ -137,12 +117,7 @@
   let offlineObserver = null;
   let refreshQueued = false;
   let aosActive = false;
-  let ready = false;
 
-  /**
-   * Memberi atribut AOS pada elemen baru sesuai kelompok.
-   * Konten skeleton/fade-in async dilewati agar tidak mendapat animasi ganda.
-   */
   function markAll() {
     const newlyMarked = [];
     for (const g of groups) {
@@ -150,16 +125,9 @@
       nodes.forEach((el, i) => {
         if (
           el.hasAttribute("data-aos") ||
-          el.closest("[data-async-content], .article-skeleton") ||
           el.closest("#site-footer") ||
           el.closest(".hero-content") ||
           el.closest(".hero-visual")
-        )
-          return;
-        // Hindari gerakan ganda ketika induk dan isinya sama-sama dianimasikan.
-        if (
-          el.parentElement.closest("[data-aos]") ||
-          el.querySelector("[data-aos]")
         )
           return;
         const delay = Math.min(
@@ -180,9 +148,6 @@
     return newlyMarked;
   }
 
-  /**
-   * Mengamati elemen yang masuk viewport ketika library AOS tidak tersedia; hentikan observasi setelah tampil.
-   */
   function offlineFallback(elements) {
     if (reduceMotion()) return;
     if (!offlineObserver) {
@@ -205,12 +170,8 @@
     }
   }
 
-  /**
-   * Mendaftarkan elemen baru tanpa mengulang seluruh animasi yang sudah selesai.
-   */
   function refresh() {
     const newlyMarked = markAll();
-    if (!ready) return;
     if (reduceMotion()) {
       newlyMarked.forEach((el) => el.classList.add("aos-animate"));
       return;
@@ -223,50 +184,31 @@
     }
   }
 
-  /**
-   * Menunggu loader, memilih AOS atau fallback, lalu memantau perubahan DOM untuk artikel yang dimuat dinamis.
-   */
   function init() {
     introHeroOnce();
     if (reduceMotion())
       document.documentElement.classList.add("tumbuh-reduced-motion");
     if (!window.AOS && !reduceMotion())
       document.documentElement.classList.add("tumbuh-aos-fallback");
-    markAll();
+    const initial = markAll();
 
-    const start = () => {
-      if (ready) return;
-      ready = true;
-      const initial = document.querySelectorAll("main [data-aos]");
-      if (reduceMotion()) {
-        initial.forEach((el) => el.classList.add("aos-animate"));
-      } else if (window.AOS) {
-        aosActive = true;
-        window.AOS.init({
-          duration: 740,
-          easing: "ease-out-cubic",
-          offset: 45,
-          delay: 0,
-          once: true, // tidak dianimasikan ulang setelah pertama terlihat
-          mirror: false,
-          anchorPlacement: "top-bottom",
-          disable: reduceMotion,
-        });
-      } else {
-        offlineFallback(initial);
-      }
-    };
-    // Semua halaman menunggu loading selesai agar animasi awal terlihat.
-    const html = document.documentElement;
-    if (
-      html.classList.contains("tumbuh-is-loading") ||
-      html.classList.contains("tumbuh-preload")
-    ) {
-      document.addEventListener("tumbuh:loader-dismissed", start, {
-        once: true,
+    if (reduceMotion()) {
+      initial.forEach((el) => el.classList.add("aos-animate"));
+    } else if (window.AOS) {
+      aosActive = true;
+      window.AOS.init({
+        duration: 740,
+        easing: "ease-out-cubic",
+        offset: 45,
+        delay: 0,
+        once: true, // tidak dianimasikan ulang setelah pertama terlihat
+        mirror: false,
+        anchorPlacement: "top-bottom",
+        disable: reduceMotion,
       });
-      window.setTimeout(start, 6000);
-    } else start();
+    } else {
+      offlineFallback(initial);
+    }
 
     // Artikel dan konten admin dapat bertambah secara dinamis.
     // Refresh secukupnya hanya jika DOM menambah/menghapus elemen.
