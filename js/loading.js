@@ -16,8 +16,9 @@
   try {
     sessionHasOpened = sessionStorage.getItem("tumbuh-opened") === "1";
   } catch (_) {}
+  const adminSessionPage = document.currentScript?.hasAttribute("data-admin-session");
   const shouldPlayIntro = forcePreview || !sessionHasOpened;
-  if (shouldPlayIntro) document.documentElement.classList.add("tumbuh-preload");
+  if (shouldPlayIntro || adminSessionPage) document.documentElement.classList.add("tumbuh-preload");
 
   const EXIT_DURATION = 280; // Figma: dissolve 280 ms.
   let overlay = null;
@@ -97,6 +98,12 @@
         ? "Sedang memprediksi pertumbuhan anak"
         : "Menyiapkan website TUMBUH",
     );
+    element.querySelector(".loader-track").hidden = mode === "admin-session";
+    if (mode === "admin-session") {
+      const label = "Memeriksa sesi dan akses admin…";
+      element.querySelector("#tumbuh-loading-caption").textContent = label;
+      element.setAttribute("aria-label", label);
+    }
     element.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("tumbuh-is-loading");
     document.documentElement.classList.remove("tumbuh-preload");
@@ -140,6 +147,23 @@
     if (percent != null) overlay.querySelector(".loader-fill").style.width = percent + "%";
   }
   window.TumbuhLoader = { run, showPredictionProgress, isRunning: () => running };
+  if (adminSessionPage) {
+    function beginSessionCheck() {
+      if (running) return;
+      running = true;
+      present("admin-session");
+    }
+    window.TumbuhLoader.beginSessionCheck = beginSessionCheck;
+    window.TumbuhLoader.endSessionCheck = async () => {
+      if (running) await dismiss();
+      markOpened();
+    };
+    // Tampilkan logo saat DOM siap, termasuk ketika skrip autentikasi masih diunduh.
+    if (document.readyState === "loading") {
+      document.addEventListener("readystatechange", beginSessionCheck, { once: true });
+    } else beginSessionCheck();
+    return;
+  }
   if (!shouldPlayIntro) return;
 
   // Rekam juga aset cache yang selesai sebelum parser mencapai akhir dokumen.

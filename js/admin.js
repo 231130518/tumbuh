@@ -437,6 +437,16 @@
     }
   }
 
+  async function verifyAdminSession() {
+    const loader = window.TumbuhLoader;
+    loader?.beginSessionCheck?.();
+    try {
+      return await api.requireAdmin();
+    } finally {
+      await loader?.endSessionCheck?.();
+    }
+  }
+
   /**
    * Memverifikasi identitas dan membership lagi sebelum menampilkan halaman.
    * Revisi sementara dipulihkan hanya jika UUID hasil verifikasi sama dengan pemilik editor sebelumnya.
@@ -451,10 +461,12 @@
       : null;
     lock();
     const version = generation;
-    gate("Memeriksa sesi dan akses admin…");
+    if (window.TumbuhLoader?.beginSessionCheck) {
+      if (!loginPage) $("admin-access").hidden = true;
+    } else gate("Memeriksa sesi dan akses admin…");
     checking = (async () => {
       try {
-        const user = await api.requireAdmin();
+        const user = await verifyAdminSession();
         if (version !== generation) return;
         verified = true;
         verifiedUserId = user.id;
@@ -507,7 +519,7 @@
           "Login belum berhasil. Periksa koneksi dan data akun, lalu coba lagi.";
         throw new Error(message);
       }
-      await api.requireAdmin();
+      await verifyAdminSession();
       location.replace(loginDestination());
     } catch (error) {
       if (error instanceof api.AccessError) await accessFailure(error);
@@ -548,6 +560,7 @@
     catch (error) {
       lock();
       gate(error.message, true);
+      window.TumbuhLoader?.endSessionCheck?.();
       $("admin-access-retry")?.addEventListener("click", () => location.reload());
       return;
     }
