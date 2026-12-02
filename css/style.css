@@ -2898,8 +2898,12 @@ body[data-page="admin-preview"] {
 .admin-preview-intro .review-status {
   margin-right: 12px;
 }
-.admin-preview-intro .btn {
+.admin-preview-intro-links {
+  display: inline-grid;
   flex: none;
+  gap: 8px;
+}
+.admin-preview-intro-links > a {
   background: #123d34;
   border-radius: 40px;
 }
@@ -3122,7 +3126,7 @@ body[data-page="admin-preview"] {
   .admin-preview-intro-inner {
     display: block;
   }
-  .admin-preview-intro .btn {
+  .admin-preview-intro-links {
     margin-top: 18px;
   }
   .admin-preview-intro h2 {

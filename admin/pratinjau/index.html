@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
     />
-    <link rel="stylesheet" href="../../css/style.css?v=dashboard-siap" />
+    <link rel="stylesheet" href="../../css/style.css?v=tombol-pratinjau" />
     <link rel="stylesheet" href="../../css/admin-skeleton.css?v=placeholder-artikel" />
     <link rel="icon" type="image/png" href="../../assets/logo-tumbuh.png?v=20261108" />
     <link rel="apple-touch-icon" href="../../assets/logo-tumbuh.png?v=20261108" />
@@ -65,12 +65,14 @@
               >Peninjauan artikel</span
             >
           </div>
-          <a class="btn" href="../peninjauan/">← Kembali ke Peninjauan</a>
+          <div class="admin-preview-intro-links">
+            <a class="btn" href="../peninjauan/">← Kembali ke Peninjauan</a>
+            <button class="btn outline" id="preview-reload" type="button">Muat ulang artikel</button>
+          </div>
         </div>
       </section>
       <div class="wrap admin-preview-load">
         <p id="preview-load-message" role="status"></p>
-        <button class="btn outline" id="preview-reload" type="button">Muat ulang artikel</button>
       </div>
       <div class="wrap" id="preview-skeleton"></div>
       <div id="admin-preview-article" hidden>
