@@ -31,20 +31,3 @@
   .skeleton-block::after, .article-loaded { animation: none; }
   .skeleton-block::after { display: none; }
 }
-/* Selama overlay menutup konten, tampilkan siluet sampul dan teks di atas logo. */
-body:has(#review-list[aria-busy="true"], #preview-skeleton[aria-busy="true"]) .loader-scene::before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(240px, 68vw);
-  height: min(52px, 10vh);
-  border-radius: 6px;
-  background:
-    linear-gradient(#476360, #476360) left / 24% 100%,
-    linear-gradient(#64827b, #64827b) 91% 14% / 62% 18%,
-    linear-gradient(#476360, #476360) 91% 52% / 62% 13%,
-    linear-gradient(#476360, #476360) 54% 87% / 40% 13%;
-  background-repeat: no-repeat;
-}
