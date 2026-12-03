@@ -2012,16 +2012,17 @@ img {
 .scroll-cue {
   left: 50%;
   transform: translateX(-50%);
-  bottom: 2px;
+  bottom: clamp(28px, 4.5vh, 48px);
   gap: 0;
-  min-width: 90px;
+  min-width: 48px;
+  min-height: 48px;
   align-items: center;
   z-index: 7;
   text-align: center;
 }
 .scroll-word {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 11px;
+  line-height: 16px;
   font-weight: 800;
   letter-spacing: 0.14em;
   margin-bottom: -2px;
@@ -2029,8 +2030,8 @@ img {
 }
 .scroll-svg {
   display: block;
-  width: 90px;
-  height: 92px;
+  width: 54px;
+  height: auto;
   max-width: none;
   object-fit: contain;
   filter: brightness(0) invert(1);
@@ -2206,14 +2207,13 @@ img {
 }
 @media (max-width: 700px) {
   .scroll-cue {
-    bottom: 0;
+    bottom: 28px;
   }
   .scroll-word {
-    font-size: 11px;
+    font-size: 10px;
   }
   .scroll-svg {
-    width: 75px;
-    height: 77px;
+    width: 44px;
   }
   .article-latest {
     padding: 24px 19px;
