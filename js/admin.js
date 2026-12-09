@@ -29,6 +29,7 @@
   let sessionUserId;
   let backgroundCheck;
   let authTimer;
+  let previewToastTimer;
   let filter = "pending";
   let page = 0;
   let currentArticle = null;
@@ -137,14 +138,33 @@
     }
   }
 
+  function dismissPreviewToast() {
+    clearTimeout(previewToastTimer);
+    const toast = $("preview-toast");
+    if (toast) {
+      toast.hidden = true;
+      $("preview-feedback").textContent = "";
+    }
+  }
+
   /**
    * Menulis pesan sebagai teks, mengatur visibilitas, dan membedakan role status dengan alert.
    */
   function notice(element, message, error = false) {
     if (!element) return;
+    element.setAttribute("role", error ? "alert" : "status");
+    if (element.id === "preview-feedback") {
+      dismissPreviewToast();
+      if (!message) return;
+      const toast = $("preview-toast");
+      toast.classList.toggle("is-error", error);
+      toast.hidden = false;
+      element.textContent = message;
+      previewToastTimer = setTimeout(dismissPreviewToast, 5000);
+      return;
+    }
     element.textContent = message;
     element.hidden = !message;
-    element.setAttribute("role", error ? "alert" : "status");
     element.classList.toggle("is-error", error);
   }
 
@@ -163,6 +183,7 @@
    * Nomor generation/requestNumber dinaikkan supaya respons request lama tidak dapat merender data kembali.
    */
   function lock() {
+    dismissPreviewToast();
     verified = false;
     verifiedUserId = null;
     clearEditor();
@@ -174,7 +195,7 @@
     loading?.finish($("review-list"));
     loading?.finish($("preview-skeleton"));
     if ($("pending-count")) $("pending-count").textContent = "0";
-    for (const id of ["preview-title", "preview-subtitle", "preview-meta", "preview-email", "preview-body", "preview-feedback"]) {
+    for (const id of ["preview-title", "preview-subtitle", "preview-meta", "preview-email", "preview-body"]) {
       $(id)?.replaceChildren();
     }
     for (const id of ["preview-cover", "full-cover-img"]) $(id)?.removeAttribute("src");
@@ -630,6 +651,7 @@
     document.querySelectorAll("[data-admin-logout]").forEach((button) => button.addEventListener("click", () => logout()));
     $("admin-access-retry")?.addEventListener("click", refreshAccess);
     $("review-reload")?.addEventListener("click", loadList);
+    $("dismiss-preview-toast")?.addEventListener("click", dismissPreviewToast);
     $("preview-reload")?.addEventListener("click", loadPreview);
     document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => {
       filter = button.dataset.filter;

@@ -3087,21 +3087,43 @@ body[data-page="admin-preview"] {
 .preview-decision-controls {
   min-width: 0;
 }
-.preview-decision-controls #preview-feedback {
-  width: fit-content;
-  max-width: 100%;
-  margin: 12px 0 0 auto;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  border-inline-start: 3px solid var(--teal);
+.preview-toast {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 110;
+  max-width: min(26rem, calc(100% - 32px));
+  padding: 6px 6px 6px 16px;
+  border-radius: 14px;
+  background: var(--dark);
+  color: #fff;
+  box-shadow: 0 6px 24px #102e2933;
+  font-size: 14px;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.preview-decision-controls #preview-feedback.is-error {
-  background: #fff4ef;
-  color: #883b32;
-  border-color: currentColor;
+.preview-toast:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preview-toast.is-error {
+  background: #813d34;
+}
+.preview-toast button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+}
+.preview-toast button:is(:hover, :focus-visible) {
+  background: #ffffff24;
 }
 .admin-preview-buttons {
   display: flex;
@@ -3146,9 +3168,6 @@ body[data-page="admin-preview"] {
 @media (max-width: 980px) {
   .preview-decision-controls {
     width: 100%;
-  }
-  .preview-decision-controls #preview-feedback {
-    margin-inline-start: 0;
   }
   .admin-preview-actions-inner {
     align-items: flex-start;
