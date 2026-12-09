@@ -751,15 +751,11 @@ img {
 }
 .article-excerpt { white-space: pre-line; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .article-card-cover img,
-  .article-card .article-meta a {
+  .article-card-cover img {
     transition: transform .24s ease-out;
   }
   .article-card:hover .article-card-cover img {
     transform: scale(1.04);
-  }
-  .article-card:hover .article-meta a {
-    transform: translateX(3px);
   }
 }
 .article-card img {
