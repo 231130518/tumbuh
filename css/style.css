@@ -3089,41 +3089,67 @@ body[data-page="admin-preview"] {
 }
 .preview-toast {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
   z-index: 110;
-  max-width: min(26rem, calc(100% - 32px));
-  padding: 6px 6px 6px 16px;
-  border-radius: 14px;
+  width: 30rem;
+  padding: 16px 16px 16px 24px;
+  border-radius: 16px;
   background: var(--dark);
   color: #fff;
-  box-shadow: 0 6px 24px #102e2933;
-  font-size: 14px;
-  line-height: 1.45;
+  box-shadow: 0 8px 32px #102e2938;
+  font-size: 16px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .preview-toast:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
 }
 .preview-toast.is-error {
   background: #813d34;
 }
 .preview-toast button {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 10px;
   color: inherit;
   background: transparent;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
 .preview-toast button:is(:hover, :focus-visible) {
   background: #ffffff24;
+}
+@media (max-width: 700px) {
+  .preview-toast {
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: auto;
+    padding: 12px 12px 12px 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview-toast:not([hidden]) {
+    animation: previewToastIn 240ms ease-out;
+  }
+  .preview-toast.is-leaving:not([hidden]) {
+    animation: previewToastOut 180ms ease-in forwards;
+  }
+}
+@keyframes previewToastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes previewToastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
 }
 .admin-preview-buttons {
   display: flex;

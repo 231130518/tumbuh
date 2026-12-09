@@ -138,13 +138,32 @@
     }
   }
 
-  function dismissPreviewToast() {
+  function clearPreviewToast() {
     clearTimeout(previewToastTimer);
     const toast = $("preview-toast");
     if (toast) {
       toast.hidden = true;
+      toast.classList.remove("is-leaving");
       $("preview-feedback").textContent = "";
     }
+  }
+
+  function dismissPreviewToast() {
+    const toast = $("preview-toast");
+    if (!toast || toast.hidden || toast.classList.contains("is-leaving")) return;
+    clearTimeout(previewToastTimer);
+    toast.classList.add("is-leaving");
+    const exit = toast.getAnimations().find(animation => animation.animationName === "previewToastOut");
+    if (!exit) {
+      clearPreviewToast();
+      return;
+    }
+    exit.finished.then(() => {
+      if (toast.classList.contains("is-leaving")) clearPreviewToast();
+    }, () => {
+      // Animasi bisa dibatalkan ketika pesan diganti atau preferensi gerak berubah.
+      if (toast.classList.contains("is-leaving") && !toast.getAnimations().length) clearPreviewToast();
+    });
   }
 
   /**
@@ -154,9 +173,13 @@
     if (!element) return;
     element.setAttribute("role", error ? "alert" : "status");
     if (element.id === "preview-feedback") {
-      dismissPreviewToast();
-      if (!message) return;
+      if (!message) {
+        clearPreviewToast();
+        return;
+      }
+      clearTimeout(previewToastTimer);
       const toast = $("preview-toast");
+      toast.classList.remove("is-leaving");
       toast.classList.toggle("is-error", error);
       toast.hidden = false;
       element.textContent = message;
@@ -183,7 +206,7 @@
    * Nomor generation/requestNumber dinaikkan supaya respons request lama tidak dapat merender data kembali.
    */
   function lock() {
-    dismissPreviewToast();
+    clearPreviewToast();
     verified = false;
     verifiedUserId = null;
     clearEditor();
