@@ -51,8 +51,12 @@
 :root[data-theme="dark"] .footer {
   background: linear-gradient(150deg, #252d27, #202622 65%, #142923);
 }
+:root[data-theme="dark"] body[data-page="articles"] .page-hero,
+:root[data-theme="dark"] body[data-page="article"] .article-hero {
+  background: linear-gradient(153deg, var(--surface), var(--paper) 54%, var(--soft));
+}
 /* Bidang gading memakai warna teks dan kontrol terang milik TUMBUH. */
-:root[data-theme="dark"] :is(.form-card, .article-body, .child-summary, .faq-list p) {
+:root[data-theme="dark"] :is(.form-card, .child-summary, .faq-list p) {
   color-scheme: light;
   --surface: #edf2e9;
   --ink: #193b37;
@@ -885,17 +889,17 @@ img {
   line-height: 1.7;
 }
 .article-meta {
-  border-top: 1px solid #edf0ec;
+  border-top: 1px solid var(--border-tone, #edf0ec);
   margin-top: 19px;
   padding-top: 14px;
   display: flex;
   justify-content: space-between;
-  color: #688176;
+  color: var(--muted-override, #688176);
   font-size: 11px;
 }
 .article-meta a {
   font-weight: 800;
-  color: var(--dark);
+  color: var(--ink);
 }
 .cta {
   background: var(--dark);
