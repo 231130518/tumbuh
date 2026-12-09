@@ -1186,6 +1186,9 @@ img {
   .check-layout {
     gap: 35px;
   }
+  #growth-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .cta {
     padding: 45px;
   }
