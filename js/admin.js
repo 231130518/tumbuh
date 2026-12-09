@@ -376,6 +376,7 @@
     $("preview-not-found").hidden = true;
     $("preview-email").hidden = true;
     $("preview-status").textContent = "";
+    notice($("preview-feedback"), "");
     notice($("preview-load-message"), "Memuat artikel…");
     loading.show($("preview-skeleton"), "detail", 1);
     try {

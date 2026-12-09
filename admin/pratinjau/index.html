@@ -12,7 +12,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
     />
-    <link rel="stylesheet" href="../../css/style.css?v=navbar-terang" />
+    <link rel="stylesheet" href="../../css/style.css?v=pesan-keputusan" />
     <link rel="stylesheet" href="../../css/admin-skeleton.css?v=placeholder-artikel" />
     <link rel="icon" type="image/png" href="../../assets/logo-tumbuh.png?v=20261108" />
     <link rel="apple-touch-icon" href="../../assets/logo-tumbuh.png?v=20261108" />
@@ -139,28 +139,25 @@
                 Hapus Artikel akan menghapus artikel secara permanen.
               </p>
             </div>
-            <div class="admin-preview-buttons" id="preview-action-buttons">
-              <button class="btn outline" type="button" id="edit-article">Edit Artikel</button>
-              <button class="btn outline" type="button" id="draft-article" disabled title="Fitur draf belum tersedia">
-                Simpan Draf
-              </button>
-              <button class="btn mint" type="button" id="approve-article">
-                ✓ Setujui Artikel
-              </button>
-              <button class="btn outline" type="button" id="reject-article">
-                ✕ Tolak Artikel
-              </button>
-              <button class="btn danger" type="button" id="delete-article">
-                Hapus Artikel
-              </button>
+            <div class="preview-decision-controls">
+              <div class="admin-preview-buttons" id="preview-action-buttons">
+                <button class="btn outline" type="button" id="edit-article">Edit Artikel</button>
+                <button class="btn outline" type="button" id="draft-article" disabled title="Fitur draf belum tersedia">
+                  Simpan Draf
+                </button>
+                <button class="btn mint" type="button" id="approve-article">
+                  ✓ Setujui Artikel
+                </button>
+                <button class="btn outline" type="button" id="reject-article">
+                  ✕ Tolak Artikel
+                </button>
+                <button class="btn danger" type="button" id="delete-article">
+                  Hapus Artikel
+                </button>
+              </div>
+              <p id="preview-feedback" role="status" hidden></p>
             </div>
           </div>
-          <p
-            class="wrap review-feedback"
-            id="preview-feedback"
-            role="status"
-            hidden
-          ></p>
         </section>
       </div>
       <!-- Dialog revisi mempertahankan status artikel; penyimpanan hanya mengubah judul, subjudul, dan isi. -->
@@ -224,7 +221,7 @@
     <script src="../../js/article-content.js" defer></script>
     <script src="../../js/article-loading.js" defer></script>
     <script src="../../js/admin-articles.js" defer></script>
-    <script src="../../js/admin.js?v=dashboard-siap" defer></script>
+    <script src="../../js/admin.js?v=pesan-keputusan" defer></script>
     <script
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
       defer

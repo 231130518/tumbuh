@@ -3084,6 +3084,25 @@ body[data-page="admin-preview"] {
   margin: 0;
   max-width: 610px;
 }
+.preview-decision-controls {
+  min-width: 0;
+}
+.preview-decision-controls #preview-feedback {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  border-inline-start: 3px solid var(--teal);
+  overflow-wrap: anywhere;
+}
+.preview-decision-controls #preview-feedback.is-error {
+  background: #fff4ef;
+  color: #883b32;
+  border-color: currentColor;
+}
 .admin-preview-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -3125,6 +3144,12 @@ body[data-page="admin-preview"] {
   font-size: 36px;
 }
 @media (max-width: 980px) {
+  .preview-decision-controls {
+    width: 100%;
+  }
+  .preview-decision-controls #preview-feedback {
+    margin-inline-start: 0;
+  }
   .admin-preview-actions-inner {
     align-items: flex-start;
     flex-direction: column;
