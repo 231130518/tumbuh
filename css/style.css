@@ -802,6 +802,15 @@ img {
   overflow: hidden;
   position: relative;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body[data-page="home"] .cta {
+    transition: transform .22s ease-out, box-shadow .22s ease-out;
+  }
+  body[data-page="home"] .cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #193b3726;
+  }
+}
 .cta:before,
 .cta:after {
   content: "";
