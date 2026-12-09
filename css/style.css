@@ -896,7 +896,6 @@ img {
 }
 .faq-list p {
   color: var(--muted-override, #405b52);
-  max-width: 830px;
 }
 .footer {
   background: #112f2b;
