@@ -2380,7 +2380,7 @@ body[data-page="article"] .article-hero-subtitle {
   font-size: 20px;
   line-height: 1.45;
   color: #d2e5d9;
-  max-width: 990px;
+  max-width: none;
   margin: 0;
   letter-spacing: 0;
 }
