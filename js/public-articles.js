@@ -59,7 +59,10 @@
     body.append(title);
     if (recommendation) body.append(link(article, "latest-link", "Baca artikel ↗"));
     else {
-      body.append(node("p", "", article.subtitle));
+      const paragraphs = (article.subtitle || "").split(/[\r\n]+/).map(text => text.trim()).filter(Boolean);
+      const excerpt = paragraphs.slice(0, 2);
+      if (paragraphs.length > 2) excerpt[1] += "...";
+      for (const paragraph of excerpt) body.append(node("p", "", paragraph));
       const meta = node("div", "article-meta");
       meta.append(link(article, "", "Baca selengkapnya ↗"), node("span", "", date(article.created_at)));
       body.append(meta);

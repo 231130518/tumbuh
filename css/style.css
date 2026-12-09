@@ -698,6 +698,20 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
+@media (max-width: 750px) {
+  .articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 2.5vw, 18px);
+  }
+  .articles-grid .article-body {
+    padding: clamp(10px, 3vw, 20px);
+    overflow-wrap: anywhere;
+  }
+  .articles-grid .article-meta {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+}
 .article-card {
   overflow: hidden;
   background: #fff;
@@ -1281,7 +1295,6 @@ img {
     font-size: 37px;
   }
   .index-grid,
-  .articles-grid,
   .check-layout,
   .form-page,
   .footer-columns,
@@ -1317,9 +1330,6 @@ img {
   .big-number small {
     text-align: left;
     margin-left: 6px;
-  }
-  .articles-grid {
-    gap: 18px;
   }
   .article-card img {
     height: 200px;
