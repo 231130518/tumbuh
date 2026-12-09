@@ -290,12 +290,13 @@ img {
   gap: 8px;
   align-items: center;
 }
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   appearance: none;
   border: 0;
@@ -316,16 +317,18 @@ img {
   /* Gambar bulan memiliki margin transparan 64 px di setiap sisi kanvas 512 px. */
   --icon: url("../assets/theme-dark.png") center / 133.333% no-repeat;
 }
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-.menu-toggle {
+.menu-toggle,
+.menu-toggle .menu-close,
+.menu-toggle[aria-expanded="true"] .menu-lines {
   display: none;
-  background: none;
-  color: inherit;
-  border: 0;
-  font-size: 25px;
+}
+.menu-toggle[aria-expanded="true"] .menu-close {
+  display: inline;
 }
 .hero {
   position: relative;
@@ -1362,7 +1365,7 @@ img {
     display: flex;
   }
   .menu-toggle {
-    display: block;
+    display: grid;
   }
   .nav-actions > .nav-cta {
     display: none;

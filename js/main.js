@@ -73,7 +73,12 @@ function header() {
       </nav>
       <div class="nav-actions">
         <a class="nav-cta" href="${routes.home}#cek">Cek Pertumbuhan ↗</a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navlinks">☰</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navlinks">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path class="menu-lines" d="M2 4h16 M2 10h16 M2 16h16"/>
+            <path class="menu-close" d="m4 4 12 12 M16 4 4 16"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>`;
@@ -92,7 +97,6 @@ function header() {
       "aria-label",
       open ? "Tutup navigasi" : "Buka navigasi",
     );
-    toggle.textContent = open ? "✕" : "☰";
   };
   toggle.addEventListener("click", () =>
     setOpen(!links.classList.contains("open")),
