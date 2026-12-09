@@ -13,76 +13,6 @@
   --radius: 24px;
   --shadow: 0 20px 70px rgba(20, 52, 42, 0.08);
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #112523;
-  --surface: #1d3632;
-  --ink: #f5f5ed;
-  --muted: #b9cdc0;
-  --line: #38524b;
-  --soft: #274941;
-  --teal: #a6d5b9;
-  --ink-override: var(--ink);
-  --muted-override: var(--muted);
-  --teal-override: var(--teal);
-  --border-tone: var(--line);
-  --header-bg: #162e2bf5;
-  --mint: #dbf1a8;
-  --button-bg: #c9dfab;
-  --button-ink: #193b37;
-  --hero-shade: 25, 54, 50;
-  --shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
-  --section-bg: #172e29;
-  --tinted-bg: #284038;
-  --field-bg: #142923;
-  --warning-bg: #403626;
-  --warning-text: #e4c899;
-  --error-bg: #422d2d;
-  --error-text: #eeb6b0;
-}
-
-/* Permukaan kartu, formulir, dan footer pada tema gelap. */
-:root[data-theme="dark"] .index-card:nth-child(2) {
-  background: #394536;
-}
-:root[data-theme="dark"] .index-card:nth-child(3) {
-  background: #253f42;
-}
-:root[data-theme="dark"] .footer {
-  background: linear-gradient(150deg, #252d27, #202622 65%, #142923);
-}
-:root[data-theme="dark"] body[data-page="articles"] .page-hero,
-:root[data-theme="dark"] body[data-page="article"] .article-hero {
-  background: linear-gradient(153deg, var(--surface), var(--paper) 54%, var(--soft));
-}
-/* Bidang gading memakai warna teks dan kontrol terang milik TUMBUH. */
-:root[data-theme="dark"] :is(.form-card, .child-summary, .faq-list p) {
-  color-scheme: light;
-  --surface: #edf2e9;
-  --ink: #193b37;
-  --muted: #52685d;
-  --line: #c8d7ca;
-  --teal: #146a58;
-  --ink-override: var(--ink);
-  --muted-override: var(--muted);
-  --teal-override: var(--teal);
-  --border-tone: var(--line);
-  --tinted-bg: #dce9db;
-  --field-bg: #fbfcf8;
-  --button-bg: #245448;
-  --button-ink: #fff;
-  --error-bg: #f6e5df;
-  --error-text: #903b35;
-  background: var(--surface);
-  color: var(--ink);
-}
-:root[data-theme="dark"] .field :is(input, select, textarea) {
-  border-color: #859c8e;
-}
-:root[data-theme="dark"] .field :is(input, select, textarea):focus {
-  border-color: var(--teal);
-}
-
 * {
   box-sizing: border-box;
 }
@@ -294,9 +224,8 @@ img {
   gap: 8px;
   align-items: center;
 }
-.theme-toggle,
 .menu-toggle {
-  display: grid;
+  display: none;
   place-items: center;
   flex: none;
   width: 40px;
@@ -308,25 +237,10 @@ img {
   background: transparent;
   color: inherit;
 }
-.theme-toggle::before {
-  content: "";
-  width: 19px;
-  height: 19px;
-  background-color: currentColor;
-  --icon: url("../assets/theme-light.png") center / contain no-repeat;
-  -webkit-mask: var(--icon);
-  mask: var(--icon);
-}
-.theme-toggle[aria-pressed="true"]::before {
-  /* Gambar bulan memiliki margin transparan 64 px di setiap sisi kanvas 512 px. */
-  --icon: url("../assets/theme-dark.png") center / 133.333% no-repeat;
-}
-.theme-toggle:focus-visible,
 .menu-toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-.menu-toggle,
 .menu-toggle .menu-close,
 .menu-toggle[aria-expanded="true"] .menu-lines {
   display: none;

@@ -494,8 +494,6 @@ function editor() {
 
 document.addEventListener("DOMContentLoaded", () => {
   header();
-  const actions = document.querySelector(".nav-actions, .admin-session-actions");
-  if (actions) window.TumbuhTheme?.mount(actions);
   footer();
   sectionNavigation();
   cards();

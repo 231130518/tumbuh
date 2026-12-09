@@ -14,15 +14,6 @@
   --accent: #146e59;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --surface: #102420;
-  --ink: #e8f3e7;
-  --muted: #b0c7bc;
-  --line: #35554b;
-  --accent: #aacf99;
-}
-
 * { box-sizing: border-box; }
 body {
   margin: 0;
