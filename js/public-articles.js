@@ -62,9 +62,17 @@
       const paragraphs = (article.subtitle || "").split(/[\r\n]+/).map(text => text.trim()).filter(Boolean);
       const excerpt = paragraphs.slice(0, 2);
       if (paragraphs.length > 2) excerpt[1] += "...";
-      for (const paragraph of excerpt) body.append(node("p", "", paragraph));
+      if (article.created_at) {
+        const label = date(article.created_at);
+        if (label) {
+          const timestamp = node("time", "article-date", label);
+          timestamp.dateTime = article.created_at;
+          body.prepend(timestamp);
+        }
+      }
+      if (excerpt.length) body.append(node("p", "article-excerpt", excerpt.join("\n")));
       const meta = node("div", "article-meta");
-      meta.append(link(article, "", "Baca selengkapnya ↗"), node("span", "", date(article.created_at)));
+      meta.append(link(article, "", "Baca selengkapnya ↗"));
       body.append(meta);
     }
     item.append(cover, body);

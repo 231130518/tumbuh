@@ -720,8 +720,36 @@ img {
   box-shadow: 0 10px 32px #12352b08;
   transition: transform 0.2s;
 }
-.article-card:hover {
-  transform: translateY(-4px);
+.article-card-cover {
+  display: block;
+  overflow: hidden;
+}
+.article-card .article-date {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.article-card h3 > a,
+.article-card .article-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.article-excerpt { white-space: pre-line; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .article-card-cover img,
+  .article-card .article-meta a {
+    transition: transform .24s ease-out;
+  }
+  .article-card:hover .article-card-cover img {
+    transform: scale(1.04);
+  }
+  .article-card:hover .article-meta a {
+    transform: translateX(3px);
+  }
 }
 .article-card img {
   width: 100%;
