@@ -3158,7 +3158,9 @@ body[data-page="admin-preview"] {
   justify-content: flex-end;
   flex: none;
 }
-.admin-preview-buttons[hidden] {
+.admin-preview-buttons[hidden],
+#approve-article[hidden],
+#reject-article[hidden] {
   display: none;
 }
 .admin-preview-buttons .btn.outline {
