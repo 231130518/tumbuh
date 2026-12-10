@@ -37,15 +37,12 @@
     const html = document.documentElement;
     const hero = document.querySelector(".hero-content");
     if (!hero || html.classList.contains("tumbuh-hero-shown")) return;
-    if (reduceMotion()) {
-      html.classList.add("tumbuh-hero-shown");
-      return;
-    }
+    if (reduceMotion()) return;
+    hero.querySelectorAll(".hero-entry").forEach((element, index) => {
+      element.style.setProperty("--hero-order", index);
+    });
     html.classList.add("tumbuh-hero-prepared");
-    let done = false;
     const reveal = () => {
-      if (done) return;
-      done = true;
       window.requestAnimationFrame(() => {
         html.classList.add("tumbuh-hero-shown");
       });
@@ -57,8 +54,6 @@
       document.addEventListener("tumbuh:loader-dismissed", reveal, {
         once: true,
       });
-      // Jika loader gagal ditutup, teks jangan tersembunyi terus.
-      window.setTimeout(reveal, 6000);
     } else {
       window.requestAnimationFrame(() => window.requestAnimationFrame(reveal));
     }
