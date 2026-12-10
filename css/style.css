@@ -590,6 +590,32 @@ img {
 }
 .login-password { margin-top: 16px; }
 
+@media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
+  .section.login-page {
+    min-height: 100dvh;
+    padding: 0;
+    place-items: stretch;
+  }
+  .login-page .login-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding-block: 100px max(32px, env(safe-area-inset-bottom));
+    padding-inline: max(24px, calc((100% - 480px) / 2));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .login-page .login-card h3 {
+    margin-block: 10px 8px;
+    font-size: clamp(28px, 4vw, 36px);
+  }
+  .login-page .field input {
+    font-size: 16px;
+  }
+}
+
 .form-card {
   background: var(--surface);
   border: 1px solid var(--border-tone, #e1eae0);
