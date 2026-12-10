@@ -9,6 +9,8 @@
   const home = $("home-articles");
   const list = $("article-list");
   const detail = $("article-detail");
+  const reader = detail?.closest("main");
+  const readSkeleton = $("article-read-skeleton");
   let page = 0;
   let search = "";
   let generation = 0;
@@ -172,6 +174,11 @@
   }
 
   async function loadDetail(version) {
+    if (readSkeleton) {
+      readSkeleton.hidden = false;
+      reader.hidden = true;
+      reader.setAttribute("aria-busy", "true");
+    }
     resetDetail();
     try {
       let id;
@@ -191,18 +198,29 @@
       const cover = $("article-cover-image");
       cover.alt = `Gambar utama: ${article.title || "artikel"}`;
       cover.referrerPolicy = "no-referrer";
-      cover.onerror = () => { document.querySelector(".article-cover-banner").hidden = true; };
       if (source) cover.src = source;
       document.querySelector(".article-cover-banner").hidden = !source;
       const bar = node("span", "article-section-bar");
       bar.setAttribute("aria-hidden", "true");
       detail.replaceChildren(bar, cleanBody);
-      window.TumbuhAOS?.refresh();
-      await loadRecommendations(id, version);
+      void loadRecommendations(id, version);
+      if (source) {
+        try { await cover.decode(); }
+        catch {
+          if (version === generation) document.querySelector(".article-cover-banner").hidden = true;
+        }
+      }
     } catch (error) {
       if (version !== generation) return;
       $("article-hero-title").textContent = "Artikel belum dapat dibuka.";
       feedback(detail, error.message || "Periksa koneksi lalu coba lagi.", true);
+    } finally {
+      if (version === generation) {
+        if (readSkeleton) readSkeleton.hidden = true;
+        reader.hidden = false;
+        reader.removeAttribute("aria-busy");
+        window.TumbuhAOS?.refresh();
+      }
     }
   }
 

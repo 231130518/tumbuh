@@ -12,13 +12,30 @@
       href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
     />
     <link rel="stylesheet" href="../../css/style.css?v=subjudul-lebar" />
+    <link rel="stylesheet" href="../../css/admin-skeleton.css?v=placeholder-artikel" />
     <link rel="icon" type="image/png" href="../../assets/logo-tumbuh.png?v=20261108" />
     <link rel="apple-touch-icon" href="../../assets/logo-tumbuh.png?v=20261108" />
   </head>
   <body data-page="article">
     <!-- Header diisi main.js supaya navigasi konsisten di seluruh halaman. -->
     <div id="site-header"></div>
-    <main>
+    <div class="wrap" id="article-read-skeleton" role="status">
+      <span class="loading-sr-only">Memuat isi artikel…</span>
+      <div class="article-skeleton skeleton-detail" aria-hidden="true">
+        <div class="skeleton-body">
+          <div class="skeleton-block skeleton-line skeleton-title"></div>
+          <div class="skeleton-block skeleton-line skeleton-medium"></div>
+          <div class="skeleton-block skeleton-line skeleton-short"></div>
+        </div>
+        <div class="skeleton-block skeleton-cover"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line skeleton-medium"></div>
+        </div>
+      </div>
+    </div>
+    <main hidden aria-busy="true">
       <section class="article-hero" aria-labelledby="article-hero-title">
         <div class="wrap article-hero-inner">
           <div class="article-breadcrumb">BERANDA / ARTIKEL EDUKASI</div>
@@ -75,7 +92,7 @@
     <script src="../../js/supabase-client.js" defer></script>
     <script src="../../js/article-content.js" defer></script>
     <script src="../../js/article-loading.js" defer></script>
-    <script src="../../js/public-articles.js" defer></script>
+    <script src="../../js/public-articles.js?v=skeleton-bacaan" defer></script>
     <script
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
       defer
