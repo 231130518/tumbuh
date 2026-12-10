@@ -74,7 +74,7 @@
     const main = document.querySelector("main");
     if (!main || !window.AOS) return;
     markTargets(main);
-    window.AOS.init();
+    window.AOS.init({ once: true });
 
     let frame = 0;
     function refresh() {

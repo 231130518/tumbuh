@@ -3481,14 +3481,14 @@ main:has([data-aos="fade-left"], [data-aos="fade-right"]) {
     opacity: 0;
   }
   html.tumbuh-hero-shown .hero-content .hero-entry {
-    animation: heroFromLeft 280ms ease-out backwards;
-    animation-delay: calc(var(--hero-order) * 280ms);
+    animation: heroFromLeft 640ms cubic-bezier(0.22, 0.68, 0.2, 1) backwards;
+    animation-delay: calc(var(--hero-order) * 120ms);
   }
 }
 @keyframes heroFromLeft {
   from {
     opacity: 0;
-    transform: translateX(-32px);
+    transform: translateX(-24px);
   }
   to {
     opacity: 1;
