@@ -201,6 +201,13 @@
     $("admin-access-retry").hidden = !retry;
   }
 
+  function displayAdminEmail(email) {
+    const badge = $("admin-account-email");
+    if (!badge) return;
+    badge.textContent = email || "";
+    badge.title = badge.textContent;
+  }
+
   /**
    * Menyembunyikan halaman dan menghapus data sensitif dari DOM.
    * Nomor generation/requestNumber dinaikkan supaya respons request lama tidak dapat merender data kembali.
@@ -209,6 +216,7 @@
     clearPreviewToast();
     verified = false;
     verifiedUserId = null;
+    displayAdminEmail("");
     clearEditor();
     generation += 1;
     requestNumber += 1;
@@ -509,6 +517,7 @@
     backgroundCheck = api.requireAdmin().then(user => {
       if (version !== generation || signingIn || loggingOut) return;
       if (user.id !== verifiedUserId) return refreshAccess();
+      displayAdminEmail(user.email);
     }).catch(error => {
       if (version !== generation || signingIn || loggingOut) return;
       if (loginPage && error.code === "session") return;
@@ -539,6 +548,7 @@
         verified = true;
         verifiedUserId = user.id;
         if (loginPage) { navigate(loginDestination()); return; }
+        displayAdminEmail(user.email);
         $("admin-access").hidden = true;
         window.TumbuhLoader?.showSessionLoading?.(previewPage ? "Memuat pratinjau artikel…" : "Memuat dashboard admin…");
         content.hidden = false;

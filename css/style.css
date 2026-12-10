@@ -1798,6 +1798,15 @@ img {
   border-radius: 25px;
   font-weight: 700;
 }
+#admin-account-email {
+  max-width: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#admin-account-email:empty {
+  display: none;
+}
 .admin-pill span {
   margin-left: 8px;
 }
@@ -3692,6 +3701,7 @@ body[data-page^="admin-"] .tumbuh-loader.is-animating :is(.loader-logo, .loader-
 }
 
 .admin-session-actions {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
