@@ -1,83 +1,34 @@
-/* TUMBUH — seluruh AOS memakai gerakan HERO: fade-up 20px, 740ms,
-   cubic-bezier(.22,1,.36,1); sekali muncul, footer statis.
-   AOS tetap mendeteksi elemen; CSS yang mengatur animasi agar seragam.
-   Jika CDN gagal, IntersectionObserver menjalankan kelas .aos-animate.
-*/
 (() => {
   "use strict";
 
   const reduceMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Elemen dikelompokkan per bagian supaya teks masuk sebelum kartu.
-  // Semua memakai fade-up sama seperti hero; hanya jedanya yang berbeda.
-  const groups = [
-    {
-      selector:
-        ".section-head .eyebrow, .section > .wrap > .eyebrow, .page-hero .eyebrow, .article-breadcrumb, .review-head .eyebrow",
-      delay: 0,
-    },
-    {
-      selector:
-        ".section-title, .section-head h2, .impact h2, .page-hero h1, .article-hero h1, .admin-review-hero h1, .admin-preview-hero h1, .review-head h2, .admin-preview-intro h2",
-      delay: 105,
-    },
-    {
-      selector:
-        ".section-head > p, .page-hero .wrap > p, .article-hero-subtitle, .article-hero-meta, .admin-review-hero .wrap > p, .admin-preview-intro .wrap > div > p, .review-head p",
-      delay: 225,
-    },
-    { selector: ".section-head > a, .section-head .btn", delay: 340 },
-
-    { selector: ".index-grid > .index-card", delay: 0, stagger: 105 },
-    { selector: ".steps > .step", delay: 0, stagger: 105 },
-    { selector: ".check-layout > .form-card", delay: 120 },
-    { selector: ".impact-inner .eyebrow", delay: 0 },
-    { selector: ".impact-inner > div:first-child > p", delay: 225 },
-    { selector: ".big-number", delay: 340 },
-
-    { selector: ".articles-grid > .article-card", delay: 0, stagger: 105 },
-    { selector: ".article-cover-banner", delay: 0 },
-    {
-      selector:
-        ".article-detail > h2, .article-detail > h3, .article-detail > p, .article-detail > ol, .article-detail > ul, .article-detail > blockquote",
-      delay: 0,
-      stagger: 55,
-    },
-    {
-      selector:
-        ".article-latest-title, .article-latest-subtitle, .article-latest-cta",
-      delay: 0,
-      stagger: 105,
-    },
-    { selector: ".latest-entry", delay: 0, stagger: 105 },
-    { selector: ".faq-list > details", delay: 0, stagger: 105 },
-
-    { selector: ".cta .eyebrow, .cta h2, .cta p", delay: 0, stagger: 105 },
-    { selector: ".cta > a", delay: 225 },
-    { selector: ".form-page > .form-card, .result-panel", delay: 105 },
-    { selector: ".result-grid > .result-tile", delay: 0, stagger: 105 },
-    { selector: ".review-tabs, .review-item", delay: 0, stagger: 105 },
-    {
-      selector:
-        ".admin-preview-intro-inner > a, .admin-preview-hero-inner > p, .admin-preview-hero-inner > h1",
-      delay: 105,
-    },
-    { selector: ".admin-preview-cover, .admin-preview-content", delay: 0 },
-    {
-      selector:
-        "#preview-body > h1, #preview-body > h2, #preview-body > h3, #preview-body > p, #preview-body > ul, #preview-body > ol, #preview-body > blockquote",
-      delay: 0,
-      stagger: 55,
-    },
-
-    // Bagian tersisa: headings/teks/tombol utama di area konten.
-    {
-      selector:
-        "main .inner-page > .wrap > h2, main .inner-page > .wrap > p, main .form-page > h2, main .form-page > p, main .article-main > h2, main .article-main > p, main .admin-preview-actions-inner > div > h2, main .admin-preview-actions-inner > div > p",
-      delay: 105,
-    },
-  ];
+  const targets = {
+    // Kolom kiri dan kanan masuk dari sisi masing-masing.
+    "fade-right": [
+      ".section-head > div", ".steps > .step", ".impact-inner > div:first-child",
+      ".review-head > div:first-child", ".admin-preview-intro-inner > div:first-child",
+    ],
+    "fade-left": [
+      ".section-head > p", ".section-head > a", ".check-layout > .form-card",
+      ".big-number", ".form-page > .helper-card", ".admin-preview-intro-links",
+    ],
+    "fade-up": [
+      ".section > .wrap > .eyebrow", ".section > .wrap > .section-title",
+      ".page-hero .eyebrow", ".page-hero h1", ".page-hero .wrap > p",
+      ".article-breadcrumb", ".article-hero h1", ".article-hero-subtitle", ".article-hero-meta",
+      ".index-grid > .index-card", ".articles-grid > .article-card", ".article-cover-banner",
+      ".article-detail > :is(h2, h3, p, ol, ul, blockquote)",
+      ".article-latest-title", ".article-latest-subtitle", ".article-latest-cta", ".latest-entry",
+      ".faq-list > details", ".cta > div", ".cta > a", ".home-articles-more",
+      ".form-page > .form-card", ".result-panel", ".result-grid > .result-tile",
+      ".admin-review-hero h1", ".admin-review-hero .wrap > p", ".review-tabs", ".review-item",
+      ".admin-preview-intro-inner > a", ".admin-preview-hero-inner > :is(p, h1)",
+      ".admin-preview-cover", "#preview-body > :is(h1, h2, h3, p, ol, ul, blockquote)",
+      ".inner-page > .wrap > :is(h2, p)", ".form-page > :is(h2, p)",
+      ".article-main > :is(h2, p)", ".admin-preview-actions-inner > div > :is(h2, p)",
+    ],
+  };
 
   // Hero pertama: animasi sekali saat halaman benar-benar terbuka,
   // bukan ketika AOS mendeteksi hero yang tertutup layar loading.
@@ -113,124 +64,36 @@
     }
   }
 
-  const observed = new WeakSet();
-  let offlineObserver = null;
-  let refreshQueued = false;
-  let aosActive = false;
-
-  function markAll() {
-    const newlyMarked = [];
-    for (const g of groups) {
-      const nodes = document.querySelectorAll(g.selector);
-      nodes.forEach((el, i) => {
-        if (
-          el.hasAttribute("data-aos") ||
-          el.closest("#site-footer") ||
-          el.closest(".hero-content") ||
-          el.closest(".hero-visual")
-        )
-          return;
-        const delay = Math.min(
-          350,
-          (g.delay || 0) + (g.stagger || 0) * (i % 4),
-        );
-        const duration = 740;
-        el.dataset.aos = "fade-up";
-        el.dataset.aosOnce = "true"; // setiap elemen hanya masuk sekali
-        el.dataset.aosDuration = String(duration);
-        el.dataset.aosDelay = String(delay);
-        el.dataset.aosOffset = "45";
-        el.style.setProperty("--tumbuh-aos-delay", `${delay}ms`);
-        el.style.setProperty("--tumbuh-aos-duration", `${duration}ms`);
-        newlyMarked.push(el);
-      });
-    }
-    return newlyMarked;
-  }
-
-  function offlineFallback(elements) {
-    if (reduceMotion()) return;
-    if (!offlineObserver) {
-      offlineObserver = new IntersectionObserver(
-        (entries, observer) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("aos-animate");
-              observer.unobserve(entry.target); // jangan reset saat scroll balik
-            }
-          }
-        },
-        { rootMargin: "0px 0px -20px 0px", threshold: 0.01 },
-      );
-    }
-    for (const el of elements) {
-      if (observed.has(el) || el.classList.contains("aos-animate")) continue;
-      observed.add(el);
-      offlineObserver.observe(el);
-    }
-  }
-
-  function refresh() {
-    const newlyMarked = markAll();
-    if (reduceMotion()) {
-      newlyMarked.forEach((el) => el.classList.add("aos-animate"));
-      return;
-    }
-    if (aosActive && window.AOS) {
-      // Hanya perbarui AOS saat ada elemen baru, bukan setiap scroll/mutasi.
-      if (newlyMarked.length) window.AOS.refreshHard();
-    } else {
-      offlineFallback(newlyMarked);
+  function markTargets(main) {
+    for (const [effect, selectors] of Object.entries(targets)) {
+      for (const element of main.querySelectorAll(selectors.join(", "))) {
+        if (!element.hasAttribute("data-aos") && !element.closest("[hidden]")) {
+          element.dataset.aos = effect;
+        }
+      }
     }
   }
 
   function init() {
     introHeroOnce();
-    if (reduceMotion())
-      document.documentElement.classList.add("tumbuh-reduced-motion");
-    if (!window.AOS && !reduceMotion())
-      document.documentElement.classList.add("tumbuh-aos-fallback");
-    const initial = markAll();
+    const main = document.querySelector("main");
+    if (!main || !window.AOS) return;
+    markTargets(main);
+    window.AOS.init();
 
-    if (reduceMotion()) {
-      initial.forEach((el) => el.classList.add("aos-animate"));
-    } else if (window.AOS) {
-      aosActive = true;
-      window.AOS.init({
-        duration: 740,
-        easing: "ease-out-cubic",
-        offset: 45,
-        delay: 0,
-        once: true, // tidak dianimasikan ulang setelah pertama terlihat
-        mirror: false,
-        anchorPlacement: "top-bottom",
-        disable: reduceMotion,
+    let frame = 0;
+    function refresh() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        markTargets(main);
+        window.AOS.refreshHard();
       });
-    } else {
-      offlineFallback(initial);
     }
-
-    // Artikel dan konten admin dapat bertambah secara dinamis.
-    // Refresh secukupnya hanya jika DOM menambah/menghapus elemen.
-    const mutationWatcher = new MutationObserver((records) => {
-      if (
-        !records.some(
-          (record) => record.addedNodes.length || record.removedNodes.length,
-        )
-      )
-        return;
-      if (refreshQueued) return;
-      refreshQueued = true;
-      window.requestAnimationFrame(() => {
-        refreshQueued = false;
-        refresh();
-      });
+    // Kartu hasil GET dan bagian yang baru ditampilkan perlu diukur ulang.
+    new MutationObserver(refresh).observe(main, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"],
     });
-    for (const root of [document.querySelector("main")]) {
-      if (root)
-        mutationWatcher.observe(root, { childList: true, subtree: true });
-    }
-
     window.TumbuhAOS = { refresh };
   }
 

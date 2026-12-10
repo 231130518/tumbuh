@@ -769,6 +769,10 @@ img {
     padding: clamp(10px, 3vw, 20px);
     overflow-wrap: anywhere;
   }
+  .articles-grid .article-body h3 {
+    font-size: clamp(15px, 3.8vw, 17px);
+    line-height: 1.3;
+  }
   .articles-grid .article-meta {
     flex-wrap: wrap;
     gap: 4px 8px;
@@ -2351,7 +2355,7 @@ img {
     height: 110px;
   }
   .latest-text h3 {
-    font-size: 17px;
+    font-size: 15px;
     margin: 7px 0 8px;
   }
 }
@@ -2362,9 +2366,6 @@ img {
   .latest-cover {
     width: 86px;
     height: 98px;
-  }
-  .latest-text h3 {
-    font-size: 15px;
   }
 }
 
@@ -2600,7 +2601,7 @@ body[data-page="article"] .latest-entry {
     letter-spacing: 0.18em;
   }
   body[data-page="article"] .article-hero h1 {
-    font-size: clamp(32px, 8.3vw, 49px);
+    font-size: clamp(26px, 6.6vw, 34px);
     line-height: 1.12;
     margin: 35px 0 17px;
   }
@@ -3424,66 +3425,10 @@ html {
   animation-play-state: paused;
 }
 
-/* AOS standar menggeser elemen jauh; batasi jarak jadi 18px.
-   Ini berlaku saat CDN AOS aktif maupun ketika offline. */
-html:not(.tumbuh-aos-fallback) [data-aos="fade-up"]:not(.aos-animate) {
-  transform: translate3d(0, 18px, 0);
-}
-html:not(.tumbuh-aos-fallback) [data-aos="fade-right"]:not(.aos-animate) {
-  transform: translate3d(-18px, 0, 0);
-}
-html:not(.tumbuh-aos-fallback) [data-aos="fade-left"]:not(.aos-animate) {
-  transform: translate3d(18px, 0, 0);
-}
-html:not(.tumbuh-aos-fallback) [data-aos="zoom-in"]:not(.aos-animate) {
-  transform: scale(0.97);
+main:has([data-aos="fade-left"], [data-aos="fade-right"]) {
+  overflow-x: clip;
 }
 
-/* Gambar berukuran besar: cukup fade, tidak menggeser layout. */
-[data-aos="soft-reveal"] {
-  opacity: 0;
-  transform: none !important;
-}
-[data-aos="soft-reveal"].aos-animate {
-  opacity: 1;
-  transform: none !important;
-}
-
-html.tumbuh-aos-fallback [data-aos] {
-  opacity: 0;
-  transition-property: opacity, transform;
-  transition-duration: var(--tumbuh-aos-duration, 650ms);
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--tumbuh-aos-delay, 0ms);
-  transform: translate3d(0, 18px, 0);
-}
-html.tumbuh-aos-fallback [data-aos="fade-right"] {
-  transform: translate3d(-18px, 0, 0);
-}
-html.tumbuh-aos-fallback [data-aos="fade-left"] {
-  transform: translate3d(18px, 0, 0);
-}
-html.tumbuh-aos-fallback [data-aos="zoom-in"] {
-  transform: scale(0.97);
-}
-html.tumbuh-aos-fallback [data-aos="soft-reveal"] {
-  transform: none;
-}
-html.tumbuh-aos-fallback [data-aos].aos-animate {
-  opacity: 1;
-  transform: none;
-}
-
-/* Hindari efek perangkat mobile yang kurang kuat. */
-@media (max-width: 700px) {
-  html.tumbuh-aos-fallback [data-aos="fade-left"],
-  html.tumbuh-aos-fallback [data-aos="fade-right"] {
-    transform: translate3d(0, 14px, 0);
-  }
-  html.tumbuh-aos-fallback [data-aos].aos-animate {
-    transform: none;
-  }
-}
 /* Main title's own entrance is separate from the existing splash animation. */
 .tumbuh-loader .loader-letter {
   display: inline-block;
@@ -3513,12 +3458,12 @@ html.tumbuh-aos-fallback [data-aos].aos-animate {
   html {
     scroll-behavior: auto;
   }
-  html.tumbuh-aos-fallback [data-aos],
-  [data-aos] {
+  main [data-aos] {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
     transition: none !important;
+    pointer-events: auto !important;
   }
   .tumbuh-loader.is-animating .loader-letter {
     opacity: 1;
@@ -3596,56 +3541,12 @@ html.tumbuh-hero-shown
   }
 }
 
-/* Footer tanpa animasi; tampil normal saat halaman digulir. */
-#site-footer [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-  animation: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html.tumbuh-hero-shown body[data-page="home"] .hero-content > *,
   html.tumbuh-hero-prepared body[data-page="home"] .hero-content > * {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
-  }
-}
-
-/* ==============================================================
-   AOS SERAGAM DENGAN HERO BERANDA
-   Semua elemen konten AOS: sama persis dengan keyframes hero.
-   Tetap menggunakan AOS untuk mendeteksi kapan elemen muncul.
-   Footer, foto hero, ornamen, loading, marquee tidak disentuh.
-   =============================================================== */
-@media (prefers-reduced-motion: no-preference) {
-  html body main [data-aos]:not(.aos-animate) {
-    opacity: 0 !important;
-    transform: translate3d(0, 20px, 0) !important;
-    animation: none !important;
-    transition: none !important;
-  }
-  html body main [data-aos].aos-animate {
-    opacity: 1 !important;
-    transform: translate3d(0, 0, 0) !important;
-    transition: none !important;
-    animation-name: tumbuhHeroUp !important;
-    animation-duration: 740ms !important;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
-    animation-delay: var(--tumbuh-aos-delay, 0ms) !important;
-    animation-fill-mode: both !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* Jika pengguna memilih mengurangi animasi, semua konten tetap terlihat. */
-@media (prefers-reduced-motion: reduce) {
-  html body main [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
   }
 }
 
