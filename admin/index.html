@@ -12,7 +12,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
     />
-    <link rel="stylesheet" href="../css/style.css?v=scroll-aos" />
+    <link rel="stylesheet" href="../css/style.css?v=login-tablet" />
     <link rel="icon" type="image/png" href="../assets/logo-tumbuh.png?v=20261108" />
     <link rel="apple-touch-icon" href="../assets/logo-tumbuh.png?v=20261108" />
   </head>
@@ -21,38 +21,42 @@
     <div id="site-header"></div>
     <main class="section login-page">
       <!-- Email/password dikirim ke Auth oleh admin.js; tidak ada kredensial admin di HTML. -->
-      <form class="form-card login-card" id="admin-login-form">
-        <span class="eyebrow">RUANG ADMIN</span>
-        <h3>Selamat datang kembali.</h3>
-        <p class="body-muted">Masuk untuk meninjau dan mengelola artikel TUMBUH.</p>
-        <div class="field">
-          <label for="admin-email">Email</label
-          ><input
-            id="admin-email"
-            name="email"
-            type="email"
-            required
-            placeholder="Email admin"
-            autocomplete="username"
-          />
+      <div class="form-card login-card">
+        <div class="login-heading">
+          <span class="eyebrow">RUANG ADMIN</span>
+          <h3>Selamat datang kembali.</h3>
         </div>
-        <div class="field login-password">
-          <label for="admin-password">Password</label
-          ><input
-            id="admin-password"
-            name="password"
-            required
-            type="password"
-            placeholder="Password admin"
-            autocomplete="current-password"
-          />
-        </div>
-        <button class="btn" type="submit" id="admin-login-submit" disabled>
-          Masuk ke Dashboard ↗
-        </button>
-        <div class="notice" id="login-note" role="status" aria-live="polite" hidden></div>
-        <noscript><p class="notice">Aktifkan JavaScript untuk login admin.</p></noscript>
-      </form>
+        <form id="admin-login-form">
+          <p class="body-muted">Masuk untuk meninjau dan mengelola artikel TUMBUH.</p>
+          <div class="field">
+            <label for="admin-email">Email</label
+            ><input
+              id="admin-email"
+              name="email"
+              type="email"
+              required
+              placeholder="Email admin"
+              autocomplete="username"
+            />
+          </div>
+          <div class="field login-password">
+            <label for="admin-password">Password</label
+            ><input
+              id="admin-password"
+              name="password"
+              required
+              type="password"
+              placeholder="Password admin"
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="btn" type="submit" id="admin-login-submit" disabled>
+            Masuk ke Dashboard ↗
+          </button>
+          <div class="notice" id="login-note" role="status" aria-live="polite" hidden></div>
+          <noscript><p class="notice">Aktifkan JavaScript untuk login admin.</p></noscript>
+        </form>
+      </div>
     </main>
     <!-- Script defer dieksekusi sesuai urutan setelah HTML dibaca. Pertahankan SDK/config/client sebelum modul yang memakainya. -->
     <script src="../js/main.js?v=navbar-terang" defer></script>

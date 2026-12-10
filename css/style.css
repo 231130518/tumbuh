@@ -614,6 +614,16 @@ img {
   .login-page .field input {
     font-size: 16px;
   }
+  @media (min-width: 601px) {
+    .login-page .login-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      align-content: center;
+      align-items: start;
+      column-gap: clamp(24px, 5vw, 72px);
+      padding-inline: max(32px, calc((100% - 960px) / 2));
+    }
+  }
 }
 
 .form-card {
@@ -629,7 +639,8 @@ img {
   letter-spacing: -0.04em;
   margin: 0 0 6px;
 }
-.form-card > .body-muted {
+.form-card > .body-muted,
+.login-card form > .body-muted {
   margin: 0 0 25px;
   font-size: 13px;
 }
