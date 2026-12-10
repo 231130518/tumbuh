@@ -7,6 +7,7 @@
   const LIST_FIELDS = "id::text,created_at,author_name,title,subtitle,cover_image_path,status";
   const PAGE_SIZE = 9;
   const home = $("home-articles");
+  const homeMobile = home && window.matchMedia("(max-width: 600px)");
   const list = $("article-list");
   const detail = $("article-detail");
   const reader = detail?.closest("main");
@@ -113,8 +114,9 @@
 
   async function loadList(version) {
     const target = home || list;
+    const homeLimit = homeMobile?.matches ? 4 : 6;
     if (home) {
-      window.TumbuhArticleLoading.show(home, "cards", 3);
+      window.TumbuhArticleLoading.show(home, "cards", homeLimit);
     } else {
       feedback(target, "Memuat artikel…");
       target.setAttribute("aria-busy", "true");
@@ -123,7 +125,7 @@
     try {
       let request = query();
       if (list && search) request = request.or(searchFilter(search));
-      const size = home ? 3 : PAGE_SIZE;
+      const size = home ? homeLimit : PAGE_SIZE;
       const offset = home ? 0 : page * size;
       const { data, error, count } = await request.range(offset, offset + size - 1);
       if (version !== generation) return;
@@ -239,6 +241,7 @@
   }
 
   function init() {
+    homeMobile?.addEventListener("change", refresh);
     $("article-search")?.addEventListener("input", (event) => {
       search = event.target.value.trim().slice(0, 100);
       page = 0;
