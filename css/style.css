@@ -661,7 +661,7 @@ img {
   margin: 32px 0 0 auto;
   min-height: 44px;
   padding: 10px 24px;
-  background: var(--teal);
+  background: var(--dark);
 }
 @media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
   .section.login-page {
