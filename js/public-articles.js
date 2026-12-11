@@ -112,20 +112,20 @@
     return `title.ilike."%${escaped}%",subtitle.ilike."%${escaped}%"`;
   }
 
-  async function loadList(version) {
-    const target = home || list;
-    const homeLimit = homeMobile?.matches ? 4 : 6;
-    if (home) {
-      window.TumbuhArticleLoading.show(home, "cards", homeLimit);
-    } else {
-      feedback(target, "Memuat artikel…");
-      target.setAttribute("aria-busy", "true");
+  function showListSkeleton(target, size) {
+    if (home || !target.hasAttribute("aria-busy")) {
+      window.TumbuhArticleLoading.show(target, "cards", size);
     }
     if ($("public-pagination")) $("public-pagination").hidden = true;
+  }
+
+  async function loadList(version) {
+    const target = home || list;
+    const size = home ? (homeMobile.matches ? 4 : 6) : PAGE_SIZE;
+    showListSkeleton(target, size);
     try {
       let request = query();
       if (list && search) request = request.or(searchFilter(search));
-      const size = home ? homeLimit : PAGE_SIZE;
       const offset = home ? 0 : page * size;
       const { data, error, count } = await request.range(offset, offset + size - 1);
       if (version !== generation) return;
@@ -145,10 +145,7 @@
     } catch (error) {
       if (version === generation) feedback(target, error.message || "Artikel belum dapat dimuat.", true);
     } finally {
-      if (version === generation) {
-        if (home) window.TumbuhArticleLoading.finish(home);
-        else target.removeAttribute("aria-busy");
-      }
+      if (version === generation) window.TumbuhArticleLoading.finish(target);
     }
   }
 
@@ -247,6 +244,7 @@
       page = 0;
       generation += 1;
       clearTimeout(timer);
+      showListSkeleton(list, PAGE_SIZE);
       timer = setTimeout(refresh, 250);
     });
     $("public-prev")?.addEventListener("click", () => { if (page > 0) { page -= 1; refresh(); } });

@@ -1,9 +1,10 @@
 /* Skeleton artikel: warna lembut mengikuti kartu TUMBUH, tanpa delay buatan. */
 .article-skeleton { min-width: 0; pointer-events: none; }
 /* Balok placeholder: pseudo-element menjalankan shimmer; reduced motion mematikan animasinya. */
-.skeleton-block { position: relative; overflow: hidden; background: #e8eeea; border-radius: 7px; }
-.skeleton-block::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(100deg, transparent 15%, #ffffffa6 50%, transparent 85%); animation: article-shimmer 1.7s ease-in-out infinite; }
+.skeleton-block { position: relative; overflow: hidden; background: #deebe1; border-radius: 7px; }
+.skeleton-block::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(100deg, transparent 15%, #c4e5ca 40%, #e9f7e8 55%, transparent 85%); animation: article-shimmer 1.7s ease-in-out infinite; }
 .skeleton-cover { height: 215px; border-radius: 0; }
+.skeleton-cards { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
 .skeleton-body { padding: 24px; min-width: 0; }
 .skeleton-line { height: 13px; margin: 0 0 12px; width: 100%; }
 .skeleton-title { height: 24px; width: 88%; margin: 10px 0 15px; }
@@ -23,6 +24,7 @@
 @keyframes article-content-in { from { opacity: 0; } to { opacity: 1; } }
 /* Penyesuaian responsif untuk (max-width: 700px) : override hanya berlaku pada ukuran layar yang sesuai. */
 @media (max-width: 700px) {
+  .skeleton-cards .skeleton-cover { height: 200px; }
   .skeleton-review { flex-direction: column; align-items: stretch; gap: 16px; padding: 17px; }
   .skeleton-review .skeleton-cover { width: 100%; height: 180px; }
 }
