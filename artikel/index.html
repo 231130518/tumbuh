@@ -11,7 +11,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
     />
-    <link rel="stylesheet" href="../css/style.css?v=skeleton-artikel" />
+    <link rel="stylesheet" href="../css/style.css?v=hasil-pencarian-kosong" />
     <link rel="stylesheet" href="../css/admin-skeleton.css?v=kilau-hijau" />
     <link rel="icon" type="image/png" href="../assets/logo-tumbuh.png?v=20261108" />
     <link rel="apple-touch-icon" href="../assets/logo-tumbuh.png?v=20261108" />
@@ -47,6 +47,16 @@
           /></label>
           <!-- Daftar artikel diganti oleh hasil request; aria-live membantu pembaca layar. -->
           <div class="articles-grid" id="article-list" aria-live="polite"><p role="status">Memuat artikel…</p></div>
+          <template id="article-search-empty">
+            <div class="article-search-empty">
+              <div class="empty-search-lens" aria-hidden="true">
+                <img src="../assets/logo-tumbuh.png" alt="" width="36" height="36" />
+              </div>
+              <h2>Hmm, bacaannya belum ketemu.</h2>
+              <p>Coba kata lain yang lebih singkat, seperti “gizi” atau “tidur”.</p>
+              <button class="btn small" type="button">Lihat semua artikel</button>
+            </div>
+          </template>
           <!-- Kontrol pagination diperbarui berdasarkan jumlah artikel yang dikembalikan server. -->
           <nav class="public-pagination" id="public-pagination" aria-label="Halaman artikel" hidden>
             <button class="btn outline" id="public-prev" type="button">← Sebelumnya</button>
@@ -66,7 +76,7 @@
     <script src="../js/supabase-client.js" defer></script>
     <script src="../js/article-content.js" defer></script>
     <script src="../js/article-loading.js" defer></script>
-    <script src="../js/public-articles.js?v=pencarian-skeleton" defer></script>
+    <script src="../js/public-articles.js?v=hasil-pencarian-kosong" defer></script>
     <script
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
       defer

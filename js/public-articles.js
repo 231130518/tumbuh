@@ -133,7 +133,16 @@
       const rows = (data || []).filter((article) => article.status === "published");
       if (list && page > 0 && !rows.length) { page -= 1; refresh(); return; }
       if (rows.length) target.replaceChildren(...rows.map((article) => card(article)));
-      else feedback(target, search ? "Belum ada artikel dengan kata kunci tersebut." : "Belum ada artikel yang diterbitkan.");
+      else if (list && search) {
+        const panel = $("article-search-empty").content.cloneNode(true);
+        panel.querySelector("button").addEventListener("click", () => {
+          const input = $("article-search");
+          input.value = "";
+          input.focus();
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        list.replaceChildren(panel);
+      } else feedback(target, "Belum ada artikel yang diterbitkan.");
       if (list) {
         const pages = Math.max(1, Math.ceil((count || 0) / PAGE_SIZE));
         $("public-page-label").textContent = `Halaman ${page + 1} dari ${pages} · ${count || 0} artikel`;
